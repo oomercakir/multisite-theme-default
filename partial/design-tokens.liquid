@@ -1,0 +1,43 @@
+{%- comment -%}
+  Tema ayarları → CSS değişkenleri. Renkler buraya yazılmaz: renk şemalarından gelir (--color-*).
+  Yazı tipi seçilmemişse temanın kendi yazı tipi kullanılır.
+{%- endcomment -%}
+{%- liquid
+  assign font_heading = settings.font_heading | default: globals.appearance.font_heading
+  assign font_body = settings.font_body | default: globals.appearance.font_body
+  assign width = settings.content_width | default: globals.appearance.content_width | default: 78
+  assign size = settings.font_size_base | default: globals.appearance.font_size_base | default: 17
+  assign scale = settings.heading_scale | default: globals.appearance.heading_scale | default: 100
+  case settings.corners
+    when 'sharp'
+      assign radius = 0
+      assign radius_large = 0
+    when 'round'
+      assign radius = 22
+      assign radius_large = 28
+    else
+      assign radius = 8
+      assign radius_large = 14
+  endcase
+  case settings.spacing_density
+    when 'compact'
+      assign rhythm = 'clamp(2.75rem, 5.5vw, 4.75rem)'
+    when 'spacious'
+      assign rhythm = 'clamp(5rem, 10vw, 9rem)'
+    else
+      assign rhythm = 'clamp(4rem, 8vw, 7rem)'
+  endcase
+-%}
+{%- if font_heading == blank or font_heading == 'theme' or font_body == blank or font_body == 'theme' -%}
+{{ 'figtree' | font_face }}
+{%- endif -%}
+:root {
+  --f-heading: {% if font_heading == blank or font_heading == 'theme' %}'Figtree', system-ui, sans-serif{% else %}var(--font-heading){% endif %};
+  --f-body: {% if font_body == blank or font_body == 'theme' %}'Figtree', system-ui, sans-serif{% else %}var(--font-body){% endif %};
+  --f-size: {{ size | plus: 0 }}px;
+  --f-scale: {{ scale | plus: 0 | divided_by: 100.0 }};
+  --page-width: {{ width | plus: 0 }}rem;
+  --radius: {{ radius }}px;
+  --radius-large: {{ radius_large }}px;
+  --rhythm: {{ rhythm }};
+}

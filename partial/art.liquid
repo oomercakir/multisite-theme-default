@@ -1,0 +1,21 @@
+{%- comment -%}
+  Yer tutucu çizim. Görsel yüklenene kadar sitenin kendi renkleriyle durur.
+  kind: blocks | table | landscape | person | map (boşsa tema ayarındaki "Yer tutucu çizim")
+  seed: aynı sayı her zaman aynı çizimi verir.
+{%- endcomment -%}
+{%- assign art_kind = kind | default: settings.placeholder_art | default: 'blocks' -%}
+{%- assign art_seed = seed | default: 1 | plus: 0 -%}
+<svg class="art art--{{ art_kind | escape }}" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<rect class="a0" width="400" height="300"/>
+{%- case art_kind -%}
+  {%- when 'table' -%}{% render 'partial/art-table', seed: art_seed %}
+  {%- when 'landscape' -%}{% render 'partial/art-landscape', seed: art_seed %}
+  {%- when 'person' -%}
+<circle class="a4" cx="200" cy="120" r="54"/>
+<path class="a5" d="M78 300c0-80 50-112 122-112s122 32 122 112z"/>
+  {%- when 'map' -%}
+<path class="a3" d="M260 0c-30 60 40 110 10 170s30 90 20 130h110V0z"/>
+<path class="a-road" d="M-20 30L420 12M-20 82L420 91M-20 134L420 116M-20 186L420 177M-20 238L420 238M-20 290L420 299M20-10L50 310M90-10L112 310M160-10L174 310M230-10L236 310M300-10L298 310M370-10L360 310"/>
+  {%- else -%}{% render 'partial/art-tiles', seed: art_seed, cols: 4, rows: 3 %}
+{%- endcase -%}
+</svg>

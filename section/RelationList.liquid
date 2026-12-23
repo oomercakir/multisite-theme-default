@@ -25,30 +25,24 @@
 -%}
 <section class="section color-{{ color_scheme }}">
   <div class="wrap">
-    {% if props.title and props.title != blank %}<h2>{{ props.title | escape }}</h2>{% endif %}
+    {% render 'partial/section-lead', title: props.title %}
     {%- if total > 0 -%}
     <div class="grid grid--{{ cols }}">
       {%- for item in list -%}
         {%- assign card_title = item.data[props.titleField] | default: item.title -%}
         {%- assign card_sub = item.data[props.subtitleField] -%}
-        {%- assign card_img = item.data[props.imageField] | image_url -%}
-        <article class="card" style="padding:0;overflow:hidden">
-          {% if card_img and card_img != '' %}
-            <img src="{{ card_img | safe_url }}" alt="{{ card_title | escape }}" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%">
-          {% endif %}
-          <div style="padding:1.5rem">
-            <h3 style="margin-top:.4rem">
-              {% if detail_base and detail_base != '' and item.slug %}
-                <a href="{{ detail_base | safe_url }}/{{ item.slug | escape }}">{{ card_title | escape }}</a>
-              {% else %}{{ card_title | escape }}{% endif %}
-            </h3>
-            {% if card_sub and card_sub != '' %}<p>{{ card_sub | strip_html | escape }}</p>{% endif %}
+        {%- assign card_img = item.data[props.imageField] -%}
+        <article class="card card--entry">
+          {%- if card_img != blank -%}{% render 'partial/media', image: card_img, alt: card_title %}{%- endif -%}
+          <div class="card__body">
+            <h3>{% if detail_base and detail_base != '' and item.slug %}<a href="{{ detail_base | safe_url }}/{{ item.slug | escape }}">{{ card_title | escape }}</a>{% else %}{{ card_title | escape }}{% endif %}</h3>
+            {%- if card_sub and card_sub != '' -%}<p>{{ card_sub | strip_html | escape }}</p>{%- endif -%}
           </div>
         </article>
       {%- endfor -%}
     </div>
     {%- elsif props.emptyText and props.emptyText != blank -%}
-      <p style="opacity:.6">{{ props.emptyText | escape }}</p>
+      <p class="empty">{{ props.emptyText | escape }}</p>
     {%- endif -%}
   </div>
 </section>

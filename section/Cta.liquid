@@ -1,15 +1,13 @@
 {%- liquid
   assign color_scheme = props.color_scheme | default: 'scheme-2'
   assign alignment = props.alignment | default: 'center'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
 -%}
 <section
-  class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  class="section cta-section color-{{ color_scheme }}"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    <div class="cta cta--{{ alignment }}">
+    <div class="cta cta--{{ alignment }}{% if props.show_art %} cta--art{% endif %}">
       <div class="cta__content">
         {%- if props.eyebrow and props.eyebrow != blank -%}
           <span class="eyebrow" data-yt-bind="eyebrow">{{ props.eyebrow | escape }}</span>
@@ -20,14 +18,8 @@
         {%- endif -%}
       </div>
 
-      {%- if props.primary_button_label and props.primary_button_label != blank -%}
-        <div class="cta__actions">
-          <a class="btn btn--primary" data-yt-bind="primary_button_label" href="{{ props.primary_button_url | default: '#' | safe_url }}">{{ props.primary_button_label | escape }}</a>
-          {%- if props.secondary_button_label and props.secondary_button_label != blank -%}
-            <a class="btn btn--secondary" data-yt-bind="secondary_button_label" href="{{ props.secondary_button_url | default: '#' | safe_url }}">{{ props.secondary_button_label | escape }}</a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      {% render 'partial/buttons', primary_label: props.primary_button_label, primary_url: props.primary_button_url, secondary_label: props.secondary_button_label, secondary_url: props.secondary_button_url %}
+      {%- if props.show_art -%}<div class="cta__art">{% render 'partial/art', seed: 21 %}</div>{%- endif -%}
     </div>
   </div>
 </section>
@@ -52,6 +44,8 @@
     { "type": "url", "id": "primary_button_url", "label": "Birincil buton bağlantısı", "visibleIf": "primary_button_label" },
     { "type": "text", "id": "secondary_button_label", "label": "İkincil buton metni" },
     { "type": "url", "id": "secondary_button_url", "label": "İkincil buton bağlantısı", "visibleIf": "secondary_button_label" },
+
+    { "type": "toggle", "id": "show_art", "label": "Yanda çizim göster" },
 
     { "type": "header", "label": "Renk" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }

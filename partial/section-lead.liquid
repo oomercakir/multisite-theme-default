@@ -1,0 +1,11 @@
+{%- comment -%}
+  Bölüm başlığı: üst başlık, başlık ve kısa metin. Üçü de boşsa hiçbir şey basmaz.
+  title_id / text_id: canlı editörde tıklanınca açılacak ayarların adı.
+{%- endcomment -%}
+{%- if eyebrow != blank or title != blank or text != blank -%}
+<div class="section__lead{% if align == 'center' %} section__lead--center{% endif %}">
+  {%- if eyebrow and eyebrow != blank -%}<span class="eyebrow" data-yt-bind="eyebrow">{{ eyebrow | escape }}</span>{%- endif -%}
+  {%- if title and title != blank -%}<h2 data-yt-bind="{{ title_id | default: 'title' }}">{{ title | escape }}</h2>{%- endif -%}
+  {%- if text and text != blank -%}<p class="section__text" data-yt-bind="{{ text_id | default: 'subtitle' }}">{{ text | escape }}</p>{%- endif -%}
+</div>
+{%- endif -%}

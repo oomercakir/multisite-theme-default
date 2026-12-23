@@ -2,27 +2,13 @@
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign alignment = props.alignment | default: 'left'
   assign columns = props.columns | default: '3'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    {%- if props.eyebrow or props.title or props.description -%}
-      <div class="section__lead" style="margin-bottom: 2rem; {% if alignment == 'center' %}text-align: center;{% endif %}">
-        {%- if props.eyebrow and props.eyebrow != blank -%}
-          <span class="eyebrow">{{ props.eyebrow | escape }}</span>
-        {%- endif -%}
-        {%- if props.title and props.title != blank -%}
-          <h2>{{ props.title | escape }}</h2>
-        {%- endif -%}
-        {%- if props.description and props.description != blank -%}
-          <p style="margin-top: 0.5rem; opacity: 0.75;">{{ props.description | escape }}</p>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
+    {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.title, text: props.description, align: alignment, text_id: 'description' %}
 
     <div class="gallery gallery--{{ columns }}">
       {%- for block in blocks -%}
@@ -43,8 +29,14 @@
                 {%- if has_video -%}<span class="gallery-item__play" aria-hidden="true"></span>{%- endif -%}
               </a>
               {%- if block.settings.caption and block.settings.caption != blank -%}
-                <figcaption style="padding: 0.5rem 0.75rem; font-size: 0.85rem; opacity: 0.75;">{{ block.settings.caption | escape }}</figcaption>
+                <figcaption>{{ block.settings.caption | escape }}</figcaption>
               {%- endif -%}
+            </figure>
+          {%- elsif props.show_art -%}
+            <figure class="gallery-item"{{ block.editor_attributes }}>
+              {%- assign seed = forloop.index | plus: 30 -%}
+              {% render 'partial/media', seed: seed, note: 'Görseliniz' %}
+              {%- if block.settings.caption and block.settings.caption != blank -%}<figcaption>{{ block.settings.caption | escape }}</figcaption>{%- endif -%}
             </figure>
           {%- endif -%}
         {%- endif -%}
@@ -89,6 +81,9 @@
     { "type": "alignment", "id": "alignment", "label": "Başlık hizalama" },
     { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px" },
     { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px" },
+
+    { "type": "header", "label": "Yer tutucu" },
+    { "type": "toggle", "id": "show_art", "label": "Görsel yoksa çizim göster", "help": "Kendi görselinizi yükleyene kadar alan boş kalmaz." },
 
     { "type": "header", "label": "Renk" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }

@@ -1,0 +1,59 @@
+{%- comment -%} Tarihli etkinlik listesi. {%- endcomment -%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap">
+    {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+    <ul class="events">
+      {%- for block in blocks -%}
+        {%- if block.type == 'event' -%}
+          <li class="event"{{ block.editor_attributes }}>
+            <p class="event__date"><strong data-yt-bind="day">{{ block.settings.day | escape }}</strong><span data-yt-bind="month">{{ block.settings.month | escape }}</span></p>
+            <div><h3 data-yt-bind="title">{{ block.settings.title | escape }}</h3>{%- if block.settings.text and block.settings.text != blank -%}<p data-yt-bind="text">{{ block.settings.text | escape }}</p>{%- endif -%}</div>
+            <p data-yt-bind="time">{{ block.settings.time | escape }}</p>
+            {%- if block.settings.link_label and block.settings.link_label != blank -%}<a class="btn btn--secondary" data-yt-bind="link_label" href="{{ block.settings.link_url | default: '#' | safe_url }}">{{ block.settings.link_label | escape }}</a>{%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Etkinlikler",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "blocks": [
+    {
+      "type": "event", "name": "Etkinlik", "max": 20,
+      "settings": [
+        { "type": "text", "id": "day", "label": "Gün", "placeholder": "12" },
+        { "type": "text", "id": "month", "label": "Ay", "placeholder": "Ocak" },
+        { "type": "text", "id": "title", "label": "Ad", "bindable": true },
+        { "type": "textarea", "id": "text", "label": "Açıklama", "rows": 2, "bindable": true },
+        { "type": "text", "id": "time", "label": "Saat", "placeholder": "19.00" },
+        { "type": "text", "id": "link_label", "label": "Düğme metni", "placeholder": "Yer ayırtın" },
+        { "type": "url", "id": "link_url", "label": "Düğme bağlantısı", "visibleIf": "link_label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Etkinlikler",
+      "settings": { "title": "Yaklaşan etkinlikler", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "event", "settings": { "day": "12", "month": "Ocak", "title": "Etkinlik adı", "text": "Kimler için olduğunu ve ne yapılacağını yazın.", "time": "19.00", "link_label": "Yer ayırtın", "link_url": "/iletisim" } },
+        { "type": "event", "settings": { "day": "26", "month": "Ocak", "title": "Etkinlik adı", "text": "Kimler için olduğunu ve ne yapılacağını yazın.", "time": "14.00", "link_label": "Yer ayırtın", "link_url": "/iletisim" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

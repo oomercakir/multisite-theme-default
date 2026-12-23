@@ -1,0 +1,66 @@
+{%- comment -%} Adres, çalışma saatleri ve harita. Bilgiler Ayarlar → İletişim bölümünden gelir. {%- endcomment -%}
+{%- liquid
+  assign oh = globals.opening_hours
+  assign day_keys = 'mon,tue,wed,thu,fri,sat,sun' | split: ','
+  assign day_labels = 'Pazartesi,Salı,Çarşamba,Perşembe,Cuma,Cumartesi,Pazar' | split: ','
+  assign has_hours = false
+  for k in day_keys
+    if oh[k].closed or oh[k].open != blank
+      assign has_hours = true
+    endif
+  endfor
+-%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap visit">
+    <div>
+      {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+      {%- if has_hours -%}
+        <p class="visit__today" data-today hidden>{% render 'partial/icon', name: 'clock' %}<span></span></p>
+        <dl class="hours">
+          {%- for k in day_keys -%}
+            {%- assign day = oh[k] -%}
+            {%- if day.closed or day.open != blank -%}
+              <div data-day="{{ forloop.index }}"><dt>{{ day_labels[forloop.index0] }}</dt><dd>{%- if day.closed -%}Kapalı{%- else -%}{{ day.open | escape }}–{{ day.close | escape }}{%- endif -%}</dd></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      {%- elsif in_editor -%}
+        <p class="empty">Çalışma saatlerinizi Ayarlar'dan ekleyin.</p>
+      {%- endif -%}
+      {%- if globals.address and globals.address != blank -%}<p>{{ globals.address | escape | newline_to_br }}</p>{%- endif -%}
+      {%- if globals.phone and globals.phone != blank -%}<a class="link" href="tel:{{ globals.phone | remove: ' ' | escape }}">{% render 'partial/icon', name: 'phone' %}{{ globals.phone | escape }}</a>{%- endif -%}
+    </div>
+    <div class="visit__map">
+      {%- if globals.map_url and globals.map_url != blank -%}
+        <iframe src="{{ globals.map_url | safe_url | escape }}" title="Harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      {%- else -%}
+        {% render 'partial/media', kind: 'map', note: 'Haritanız' %}
+        <span class="visit__pin">{% render 'partial/icon', name: 'pin' %}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Adres ve çalışma saatleri",
+  "category": "İletişim",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "paragraph", "content": "Adres, telefon, saatler ve harita Ayarlar → İletişim bölümünden gelir." },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "presets": [
+    {
+      "name": "Adres ve saatler",
+      "settings": { "title": "Bizi ziyaret edin", "color_scheme": "scheme-5" }
+    }
+  ]
+}
+{% endschema %}

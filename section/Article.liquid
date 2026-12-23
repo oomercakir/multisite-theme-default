@@ -1,0 +1,57 @@
+{%- comment -%} Uzun yazı ve yanında kısa bilgiler. Blog, hizmet ve proje sayfalarında kayda bağlanır. {%- endcomment -%}
+{%- liquid
+  assign has_facts = false
+  for block in blocks
+    if block.type == 'fact' and block.settings.value != blank
+      assign has_facts = true
+    endif
+  endfor
+-%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap article">
+    <div class="richtext__body" data-yt-bind="content">{{ props.content | sanitize_html }}</div>
+    {%- if has_facts -%}
+      <dl class="facts">
+        {%- for block in blocks -%}
+          {%- if block.type == 'fact' and block.settings.value != blank -%}
+            <div{{ block.editor_attributes }}><dt data-yt-bind="label">{{ block.settings.label | escape }}</dt><dd data-yt-bind="value">{{ block.settings.value | escape }}</dd></div>
+          {%- endif -%}
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Yazı ve kısa bilgiler",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "İçerik" },
+    { "type": "richtext", "id": "content", "label": "Yazı", "bindable": true },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "blocks": [
+    {
+      "type": "fact", "name": "Kısa bilgi", "max": 8,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Ad", "placeholder": "Süre", "bindable": true },
+        { "type": "text", "id": "value", "label": "Değer", "placeholder": "2 hafta", "help": "Boşsa görünmez.", "bindable": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Yazı",
+      "settings": { "content": "<h2>Alt başlık</h2><p>Yazınızı buraya ekleyin.</p>", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "fact", "settings": { "label": "Süre", "value": "Kendi bilginizi yazın" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

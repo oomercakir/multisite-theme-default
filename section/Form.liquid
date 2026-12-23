@@ -1,29 +1,15 @@
 {%- liquid
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign alignment = props.alignment | default: 'left'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
   assign form = props.form
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
     <div style="{% if alignment == 'center' %}max-width: 42rem; margin: 0 auto;{% endif %}">
-      {%- if props.eyebrow or props.heading or props.description -%}
-        <div class="section__lead" style="margin-bottom: 2rem;{% if alignment == 'center' %}text-align: center;{% endif %}">
-          {%- if props.eyebrow and props.eyebrow != blank -%}
-            <span class="eyebrow">{{ props.eyebrow | escape }}</span>
-          {%- endif -%}
-          {%- if props.heading and props.heading != blank -%}
-            <h2>{{ props.heading | escape }}</h2>
-          {%- endif -%}
-          {%- if props.description and props.description != blank -%}
-            <p style="margin-top: 0.5rem; opacity: 0.75;">{{ props.description | escape }}</p>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.heading, text: props.description, align: alignment, title_id: 'heading', text_id: 'description' %}
 
       {%- if form == nil -%}
         {%- comment -%} Editör-içi tanı; canlıda hiçbir şey gösterme (platform kuralı). {%- endcomment -%}

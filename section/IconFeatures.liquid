@@ -1,0 +1,58 @@
+{%- comment -%} İkonlu kısa maddeler. {%- endcomment -%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap">
+    {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+    <div class="features" style="--cols: {{ props.columns | default: '3' }}">
+      {%- for block in blocks -%}
+        {%- if block.type == 'feature' -%}
+          <div class="feature"{{ block.editor_attributes }}>
+            {%- assign icon = block.settings.icon | default: 'check' -%}
+            {% render 'partial/icon', name: icon %}
+            <h3 data-yt-bind="title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text and block.settings.text != blank -%}<p data-yt-bind="text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "İkonlu özellikler",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "header", "label": "Düzen" },
+    { "type": "radio", "id": "columns", "label": "Sütun", "options": [{"label": "2", "value": "2"}, {"label": "3", "value": "3"}, {"label": "4", "value": "4"}] },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "blocks": [
+    {
+      "type": "feature", "name": "Özellik", "max": 12,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "İkon", "options": [{"label": "Onay", "value": "check"}, {"label": "Takvim", "value": "calendar"}, {"label": "Saat", "value": "clock"}, {"label": "Kalkan", "value": "shield"}, {"label": "Alet", "value": "tool"}, {"label": "Mesaj", "value": "chat"}, {"label": "Kişi", "value": "person"}, {"label": "Telefon", "value": "phone"}, {"label": "Konum", "value": "pin"}, {"label": "Yıldız", "value": "star"}, {"label": "Yaprak", "value": "leaf"}, {"label": "Dünya", "value": "globe"}, {"label": "Yatak", "value": "bed"}, {"label": "Fincan", "value": "cup"}, {"label": "Kablosuz ağ", "value": "wifi"}, {"label": "Araba", "value": "car"}, {"label": "Su", "value": "water"}] },
+        { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+        { "type": "textarea", "id": "text", "label": "Metin", "rows": 2, "bindable": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Üç özellik",
+      "settings": { "title": "Neden bizimle çalışmalı", "columns": "3", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "calendar", "title": "Zamanında teslim", "text": "Bu sözü nasıl tuttuğunuzu bir cümleyle anlatın." } },
+        { "type": "feature", "settings": { "icon": "shield", "title": "Güvence", "text": "Müşterinize verdiğiniz güvenceyi yazın." } },
+        { "type": "feature", "settings": { "icon": "chat", "title": "Kolay ulaşım", "text": "Size nereden ve ne kadar çabuk ulaşabildiklerini anlatın." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

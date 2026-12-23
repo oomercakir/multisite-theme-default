@@ -7,7 +7,7 @@
 <section class="section color-{{ color_scheme }}">
   <div class="wrap">
     {%- if props.heading and props.heading != blank -%}
-      <div class="section__lead"><h2 data-yt-bind="heading">{{ props.heading | escape }}</h2></div>
+      {% render 'partial/section-lead', title: props.heading, title_id: 'heading' %}
     {%- endif -%}
 
     {%- if total > 0 -%}
@@ -16,14 +16,12 @@
           {%- liquid
             assign card_title = r.data[props.title_field] | default: r.title
             assign card_excerpt = r.data[props.excerpt_field]
-            assign card_img = r.data[props.image_field] | default: r.og_image | image_url: 'width=600&format=webp'
+            assign card_img = r.data[props.image_field] | default: r.og_image
           -%}
-          <article class="card" style="padding:0;overflow:hidden">
-            {%- if card_img and card_img != '' -%}
-              <img src="{{ card_img | safe_url }}" alt="{{ card_title | escape }}" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%">
-            {%- endif -%}
-            <div style="padding:1.5rem">
-              <h3 style="margin-top:.4rem">
+          <article class="card card--entry">
+            {%- if card_img != blank -%}{% render 'partial/media', image: card_img, alt: card_title %}{%- endif -%}
+            <div class="card__body">
+              <h3>
                 {%- if props.show_link and r.url and r.url != '' -%}
                   <a href="{{ r.url | safe_url }}">{{ card_title | escape }}</a>
                 {%- else -%}{{ card_title | escape }}{%- endif -%}
@@ -34,7 +32,7 @@
         {%- endfor -%}
       </div>
     {%- elsif props.empty_text and props.empty_text != blank -%}
-      <p style="opacity:.6">{{ props.empty_text | escape }}</p>
+      <p class="empty">{{ props.empty_text | escape }}</p>
     {%- endif -%}
   </div>
 </section>

@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="{{ locale | default: 'tr-TR' | split: '-' | first }}">
+{%- comment -%}
+  Sayfa iskeleti. Stil: asset/theme.css. Küçük etkileşimler: asset/js/theme.js.
+  Kaydırma hareketleri yalnız asset/js/motion.js içindedir; "Hareket" ayarı kapalıysa ve canlı editörde yüklenmez.
+{%- endcomment -%}
+{%- assign motion = settings.motion | default: 'full' -%}
+<html lang="{{ locale | default: 'tr-TR' | split: '-' | first }}" data-motion="{{ motion | escape }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,8 +29,16 @@
   {% render 'partial/structured-data' %}
   <style>
 :root{ {{ theme_css }} }
-{% render 'asset/theme.css' %}
+{% render 'partial/design-tokens' %}
   </style>
+  {{ 'theme.css' | asset_stylesheet_tag }}
+  {{ 'js/theme.js' | asset_script_tag: 'defer' }}
+  {%- unless motion == 'off' or in_editor %}
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>
+  {{ 'js/motion.js' | asset_script_tag: 'defer' }}
+  {%- endunless %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>

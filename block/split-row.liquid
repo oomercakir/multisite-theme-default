@@ -8,23 +8,22 @@
       assign side = 'right'
     endif
   endif
-  assign has_image = false
+  assign has_image = show_art | default: false
   if block.settings.image and block.settings.image != blank
     assign has_image = true
   endif
 -%}
 <div class="split-row split-row--media-{{ side }}{% unless has_image %} split-row--text-only{% endunless %}">
   {%- if has_image -%}
-    <div class="split-row__media" data-yt-bind="image">
-      <img src="{{ block.settings.image | image_url: 'width=1200&quality=82&format=webp' }}" alt="{{ block.settings.heading | default: block.settings.eyebrow | escape }}" loading="lazy">
-    </div>
+    {%- assign seed = index | default: 0 | plus: 11 -%}
+    {% render 'partial/media', class: 'split-row__media', image: block.settings.image, alt: block.settings.heading, seed: seed, note: 'Tanıtım görseliniz', bind: 'image' %}
   {%- endif -%}
   <div class="split-row__body">
     {%- if block.settings.eyebrow and block.settings.eyebrow != blank -%}
       <span class="eyebrow" data-yt-bind="eyebrow">{{ block.settings.eyebrow | escape }}</span>
     {%- endif -%}
     {%- if block.settings.heading and block.settings.heading != blank -%}
-      <h3 class="split-row__title" data-yt-bind="heading">{{ block.settings.heading | escape }}</h3>
+      <{{ tag | default: 'h3' }} class="split-row__title" data-yt-bind="heading">{{ block.settings.heading | escape }}</{{ tag | default: 'h3' }}>
     {%- endif -%}
     {%- if block.settings.text and block.settings.text != blank -%}
       <div class="split-row__text richtext__body" data-yt-bind="text">{{ block.settings.text | sanitize_html }}</div>

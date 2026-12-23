@@ -54,37 +54,104 @@
   if detail_base == blank
     assign detail_base = collection_detail_base[props.collectionKey]
   endif
--%}
-<section class="section color-{{ color_scheme }}">
-  <div class="wrap">
-    {% if props.title and props.title != blank %}<h2>{{ props.title | escape }}</h2>{% endif %}
-    <div class="grid grid--{{ cols }}">
-      {%- for item in paged -%}
-        {%- assign card_title = item.data[props.titleField] | default: item.title -%}
-        {%- assign card_sub = item.data[props.subtitleField] -%}
-        {%- assign card_img = item.data[props.imageField] | image_url -%}
-        {%- assign card_badge = item.data[props.badgeField] -%}
-        {%- assign card_date = item.data[props.dateField] -%}
-        <article class="card" style="padding:0;overflow:hidden">
-          {% if card_img and card_img != '' %}
-            <img src="{{ card_img | safe_url }}" alt="{{ card_title | escape }}" loading="lazy" style="aspect-ratio:16/10;object-fit:cover;width:100%">
-          {% endif %}
-          <div style="padding:1.5rem">
-            {% if card_badge and card_badge != '' %}<p class="eyebrow">{{ card_badge | strip_html | escape }}</p>{% endif %}
-            <h3 style="margin-top:.4rem">
-              {% if detail_base and detail_base != '' and item.slug %}
-                <a href="{{ detail_base | safe_url }}/{{ item.slug | escape }}">{{ card_title | escape }}</a>
-              {% else %}{{ card_title | escape }}{% endif %}
-            </h3>
-            {% if card_date and card_date != '' %}<p class="card__date" style="opacity:.6;font-size:.8rem;margin:.25rem 0 0">{{ card_date | strip_html | escape }}</p>{% endif %}
-            {% if card_sub and card_sub != '' %}<p>{{ card_sub | strip_html | escape }}</p>{% endif %}
-          </div>
-        </article>
-      {%- else -%}
-        <p style="opacity:.6">Bu koleksiyonda henüz kayıt yok.</p>
-      {%- endfor -%}
-    </div>
 
+  assign layout = props.layout | default: 'grid'
+  assign has_link = false
+  if props.link_label != blank and props.link_url != blank
+    assign has_link = true
+  endif
+  comment
+    Bölüm başlığı yoksa kart başlıkları bir düzey yükselir
+  endcomment
+  assign tag = 'h3'
+  if props.title == blank
+    assign tag = 'h2'
+  endif
+-%}
+{%- comment -%} Başlık ve sağındaki bağlantı ya da ok düğmeleri; yatay sahnede listenin ilk öğesi olur. {%- endcomment -%}
+{%- capture lead -%}
+  {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+  {%- if has_link -%}
+    <a class="link" href="{{ props.link_url | safe_url }}">{{ props.link_label | escape }}{% render 'partial/icon', name: 'arrow' %}</a>
+  {%- endif -%}
+  {%- if layout == 'carousel' -%}
+    <div class="arrows" data-arrows hidden>
+      <button type="button" aria-label="Önceki">{% render 'partial/icon', name: 'back' %}</button>
+      <button type="button" aria-label="Sonraki">{% render 'partial/icon', name: 'arrow' %}</button>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture items -%}
+  {%- for item in paged -%}
+    {%- assign card_title = item.data[props.titleField] | default: item.title -%}
+    {%- assign card_sub = item.data[props.subtitleField] | strip_html -%}
+    {%- assign card_img = item.data[props.imageField] -%}
+    {%- assign card_badge = item.data[props.badgeField] | strip_html -%}
+    {%- assign card_date = item.data[props.dateField] | strip_html -%}
+    {%- capture href -%}{%- if detail_base and detail_base != '' and item.slug -%}{{ detail_base | safe_url }}/{{ item.slug | escape }}{%- endif -%}{%- endcapture -%}
+    {%- capture meta -%}
+      {%- if card_badge != blank or card_date != blank -%}
+        <p class="card__meta">{{ card_badge | escape }}{% if card_badge != blank and card_date != blank %}, {% endif %}{{ card_date | escape }}</p>
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign seed = forloop.index | plus: 4 -%}
+    {%- assign note = nil -%}
+    {%- if forloop.first -%}{%- assign note = 'Kaydın görseli' -%}{%- endif -%}
+    {%- if layout == 'rows' or layout == 'big' -%}
+      <li><a{% if href != '' %} href="{{ href }}"{% endif %}>
+        <{{ tag }} class="item-title">{{ card_title | escape }}</{{ tag }}>
+        <p>{% if card_sub != blank %}{{ card_sub | escape }}{% else %}{{ card_badge | escape }}{% endif %}</p>
+        {% render 'partial/icon', name: 'arrow' %}
+        {%- if layout == 'big' -%}{% render 'partial/media', class: 'big-list__peek', image: card_img, seed: seed %}{%- endif -%}
+      </a></li>
+    {%- elsif layout == 'reel' -%}
+      <a class="reel__item"{% if href != '' %} href="{{ href }}"{% endif %}>
+        {% render 'partial/media', image: card_img, alt: card_title, seed: seed, note: note %}
+        <{{ tag }} class="item-title">{{ card_title | escape }}</{{ tag }}>
+        {%- if card_sub != blank -%}<p>{{ card_sub | escape }}</p>{%- endif -%}
+      </a>
+    {%- else -%}
+      <article class="card card--entry"{% if card_badge != blank %} data-group="{{ card_badge | escape }}"{% endif %}>
+        {%- if props.show_art or card_img != blank -%}
+          {% render 'partial/media', image: card_img, alt: card_title, seed: seed, note: note %}
+        {%- endif -%}
+        <div class="card__body">
+          {{ meta }}
+          <{{ tag }} class="item-title">{% if href != '' %}<a href="{{ href }}">{{ card_title | escape }}</a>{% else %}{{ card_title | escape }}{% endif %}</{{ tag }}>
+          {%- if card_sub != blank -%}<p>{{ card_sub | escape }}</p>{%- endif -%}
+        </div>
+      </article>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign shown = paged | size -%}
+<section class="section{% if layout == 'reel' %} reel{% endif %} color-{{ color_scheme }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+{%- if layout == 'reel' and shown > 0 -%}
+  <div class="reel__pin">
+    <div class="rail" tabindex="0" role="region" aria-label="{{ props.title | default: 'Liste' | escape }}">
+      <div class="reel__lead">{{ lead }}</div>
+      {{ items }}
+    </div>
+  </div>
+{%- else -%}
+  <div class="wrap">
+    {%- if props.title != blank or props.subtitle != blank or has_link or layout == 'carousel' -%}<div class="section__top">{{ lead }}</div>{%- endif -%}
+    {%- if shown == 0 -%}
+      <p class="empty">Bu koleksiyonda henüz kayıt yok.</p>
+    {%- elsif layout == 'big' -%}
+      <ul class="big-list">{{ items }}</ul>
+    {%- elsif layout == 'rows' -%}
+      <ul class="rows">{{ items }}</ul>
+    {%- elsif layout != 'carousel' -%}
+      {%- if props.show_filter and pages <= 1 -%}<div class="filters" role="group" aria-label="Süz" data-filters hidden></div>{%- endif -%}
+      <div class="grid grid--{{ cols }}">{{ items }}</div>
+    {%- endif -%}
+  </div>
+  {%- if layout == 'carousel' and shown > 0 -%}
+    <div class="rail" tabindex="0" role="region" aria-label="{{ props.title | default: 'Liste' | escape }}">{{ items }}</div>
+  {%- endif -%}
+{%- endif -%}
+  <div class="wrap">
     {%- if pages > 1 -%}
     <nav class="pagination" aria-label="Sayfalama">
       {%- if cur > 1 %}<a href="{{ path | safe_url }}?page={{ cur | minus: 1 }}" rel="prev" aria-label="Önceki sayfa">‹</a>{% endif -%}
@@ -104,6 +171,7 @@
   "settings": [
     { "type": "header", "label": "İçerik" },
     { "type": "text", "id": "title", "label": "Bölüm başlığı", "placeholder": "Yazılar" },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2 },
     { "type": "collection", "id": "collectionKey", "label": "Koleksiyon" },
     { "type": "url", "id": "detailBase", "label": "Detay sayfa öneki", "placeholder": "/blog", "help": "Boş bırakılırsa koleksiyonun detay sayfası (/<key>/[slug]) varsa otomatik kullanılır." },
 
@@ -113,6 +181,19 @@
     { "type": "collectionField", "id": "imageField", "label": "Görsel", "dependsOn": "collectionKey" },
     { "type": "collectionField", "id": "badgeField", "label": "Üst rozet", "dependsOn": "collectionKey" },
     { "type": "collectionField", "id": "dateField", "label": "Tarih alanı", "dependsOn": "collectionKey", "help": "Kartta küçük tarih olarak gösterilir." },
+
+    { "type": "header", "label": "Görünüm" },
+    { "type": "select", "id": "layout", "label": "Düzen", "options": [
+      { "label": "Izgara", "value": "grid" },
+      { "label": "Kaydırmalı", "value": "carousel" },
+      { "label": "Yatay sahne", "value": "reel" },
+      { "label": "İri liste", "value": "big" },
+      { "label": "Satırlar", "value": "rows" }
+    ], "help": "Yatay sahnede kartlar, ziyaretçi sayfayı kaydırdıkça yana akar." },
+    { "type": "toggle", "id": "show_art", "label": "Görseli olmayan kayıtlarda çizim göster" },
+    { "type": "toggle", "id": "show_filter", "label": "Süzme düğmeleri göster", "help": "Izgara düzeninde, üst rozet alanındaki değerlerden oluşur. Liste tek sayfaya sığıyorsa görünür.", "visibleIf": "badgeField" },
+    { "type": "text", "id": "link_label", "label": "Bağlantı metni", "placeholder": "Tümünü görün" },
+    { "type": "url", "id": "link_url", "label": "Bağlantı", "visibleIf": "link_label" },
 
     { "type": "header", "label": "Liste" },
     { "type": "radio", "id": "columns", "label": "Sütun", "options": [ { "label": "2", "value": "2" }, { "label": "3", "value": "3" }, { "label": "4", "value": "4" } ] },
@@ -124,13 +205,25 @@
     { "type": "collectionField", "id": "filterField", "label": "Filtre alanı", "dependsOn": "collectionKey", "help": "Örn. kategori alanı." },
     { "type": "text", "id": "filterValue", "label": "Filtre değeri", "help": "Yalnız bu değere sahip kayıtlar listelenir." },
 
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+
     { "type": "header", "label": "Renk" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
   ],
   "presets": [
     {
       "name": "Koleksiyon ızgarası",
-      "settings": { "title": "Yazılar", "detailBase": "/blog", "columns": "3", "limit": 9, "sort": "newest" }
+      "settings": { "title": "Yazılar", "detailBase": "/blog", "columns": "3", "limit": 9, "sort": "newest", "show_art": true }
+    },
+    {
+      "name": "Yatay sahne",
+      "settings": { "title": "Çalışmalar", "layout": "reel", "limit": 6, "sort": "default", "color_scheme": "scheme-3" }
+    },
+    {
+      "name": "İri liste",
+      "settings": { "title": "Hizmetler", "layout": "big", "limit": 6, "sort": "default" }
     }
   ]
 }

@@ -1,54 +1,62 @@
 {%- comment -%}
-  Üstbilgi (logo + menü + buton) — header section grubunun ana parçası
-  (Shopify-tarzı chrome). Logo/buton/sabitlik/menü seçimi bu section'ın
-  ayarlarından (props.*); logo boşsa Görünüm → Tema'daki site logosu kullanılır.
-  Marka adı globals'tan, menü öğeleri seçili menüden gelir.
+  Üstbilgi: logo, menü, dil seçimi ve düğme. Logo boşsa Tema ayarları → Logo kullanılır; o da boşsa
+  firma adı yazılır. Menü JavaScript olmadan da açılır (gizli onay kutusu + :focus-within).
+  contact_as_button: kayıtlı üstbilgi ayarı yokken menüdeki /iletisim bağlantısını düğme olarak gösterir.
 {%- endcomment -%}
 {%- liquid
   assign logo = props.logo | default: settings.logo
   assign logo_w = props.logo_width | default: settings.logo_width | default: 150
   assign brand = globals.site_name | default: site.name
   assign header_menu = navigations[props.menu] | default: nav
+  assign cta_label = props.cta_label
+  assign cta_url = props.cta_url
+  assign here = path | default: page.slug
+  assign sticky = true
+  if props.sticky == false
+    assign sticky = false
+  endif
 -%}
-<header class="site-header"{% if props.sticky %} style="position:sticky;top:0;z-index:40"{% endif %}>
+<header class="site-header{% if sticky %} site-header--sticky{% endif %}">
   <div class="wrap header__bar">
     <a class="brand" href="/">
       {%- if logo and logo != blank -%}
         <img class="brand-logo" src="{{ logo | image_url }}" alt="{{ brand | escape }}"
              style="width:{{ logo_w }}px;max-width:55vw;height:auto;max-height:56px;object-fit:contain">
       {%- else -%}
-        {{ brand | escape }}
+        <span class="brand__mark" aria-hidden="true">{{ brand | strip | slice: 0 | escape }}</span><span class="brand__name">{{ brand | escape }}</span>
       {%- endif -%}
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle">
-    <label for="nav-toggle" class="nav-burger" aria-label="Menüyü aç/kapat" aria-controls="nav-toggle">
-      <span></span><span></span><span></span>
-    </label>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menü">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span></label>
     <nav class="nav" aria-label="Ana menü">
       {%- for item in header_menu -%}
+        {%- if contact_as_button and item.url == '/iletisim' and cta_label == blank -%}
+          {%- assign cta_label = item.label -%}{%- assign cta_url = item.url -%}
+          {%- continue -%}
+        {%- endif -%}
         {%- if item.children and item.children.size > 0 -%}
           <span class="has-children">
-            <a href="{{ item.url | default: '#' | safe_url }}">{{ item.label | escape }}</a>
+            <a href="{{ item.url | default: '#' | safe_url }}"{% if here == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}{% render 'partial/icon', name: 'chevron' %}</a>
             <span class="submenu">
               {%- for child in item.children -%}
-                <a href="{{ child.url | default: '#' | safe_url }}">{{ child.label | escape }}</a>
+                <a href="{{ child.url | default: '#' | safe_url }}"{% if here == child.url %} aria-current="page"{% endif %}>{{ child.label | escape }}</a>
               {%- endfor -%}
             </span>
           </span>
         {%- else -%}
-          <a href="{{ item.url | default: '#' | safe_url }}">{{ item.label | escape }}</a>
+          <a href="{{ item.url | default: '#' | safe_url }}"{% if here == item.url %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
         {%- endif -%}
       {%- endfor -%}
       {%- if locale_alternates and locale_alternates.size > 1 -%}
-        <span class="locale-switcher" aria-label="Dil seçimi">
+        <span class="locale-switcher" role="group" aria-label="Dil seçimi">
           {%- for alt in locale_alternates -%}
             <a class="locale-switcher__link{% if alt.current %} is-active{% endif %}"
                href="{{ alt.url | safe_url }}" hreflang="{{ alt.locale }}"{% if alt.current %} aria-current="true"{% endif %}>{{ alt.locale | split: '-' | first | upcase }}</a>
           {%- endfor -%}
         </span>
       {%- endif -%}
-      {%- if props.cta_label and props.cta_label != blank -%}
-        <a class="btn btn--primary header__cta" href="{{ props.cta_url | default: '#' | safe_url }}">{{ props.cta_label | escape }}</a>
+      {%- if cta_label and cta_label != blank -%}
+        <a class="btn btn--primary header__cta" href="{{ cta_url | default: '#' | safe_url }}">{{ cta_label | escape }}</a>
       {%- endif -%}
     </nav>
   </div>
@@ -68,13 +76,13 @@
     { "type": "menu", "id": "menu", "label": "Menü" },
 
     { "type": "header", "label": "Buton" },
-    { "type": "text", "id": "cta_label", "label": "Buton metni", "placeholder": "Teklif Al" },
+    { "type": "text", "id": "cta_label", "label": "Buton metni", "placeholder": "Teklif alın" },
     { "type": "url", "id": "cta_url", "label": "Buton bağlantısı", "visibleIf": "cta_label" },
 
     { "type": "header", "label": "Davranış" },
     { "type": "toggle", "id": "sticky", "label": "Kaydırınca sabit kalsın" },
 
-    { "type": "paragraph", "content": "Logo boş bırakılırsa Görünüm → Tema → Logo ve favicon'daki logo kullanılır. Firma adı Ayarlar'dan gelir; menü öğeleri Menü bölümünden düzenlenir." }
+    { "type": "paragraph", "content": "Logo boş bırakılırsa Tema ayarlarındaki logo kullanılır. Firma adı Ayarlar'dan gelir; menü öğeleri Menü bölümünden düzenlenir." }
   ],
   "presets": [
     { "name": "Üstbilgi", "settings": { "logo_width": 150, "sticky": true, "menu": "main" } }

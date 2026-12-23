@@ -1,29 +1,18 @@
 {%- liquid
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign alignment = props.alignment | default: 'left'
-  assign max_width = props.max_width | default: 48
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
+  assign two_columns = false
+  if alignment == 'left' and props.max_width == blank
+    assign two_columns = true
+  endif
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    <div class="faq-wrapper" style="max-width: {{ max_width }}rem; {% if alignment == 'center' %}margin: 0 auto;{% endif %}">
-      {%- if props.eyebrow or props.title or props.description -%}
-        <div class="section__lead" style="margin-bottom: 2rem; {% if alignment == 'center' %}text-align: center;{% endif %}">
-          {%- if props.eyebrow and props.eyebrow != blank -%}
-            <span class="eyebrow">{{ props.eyebrow | escape }}</span>
-          {%- endif -%}
-          {%- if props.title and props.title != blank -%}
-            <h2>{{ props.title | escape }}</h2>
-          {%- endif -%}
-          {%- if props.description and props.description != blank -%}
-            <p style="margin-top: 0.5rem; opacity: 0.75;">{{ props.description | escape }}</p>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+    <div class="faq-layout{% if two_columns %} faq-layout--left{% endif %}" style="max-width: {{ props.max_width | default: 48 }}rem;{% if alignment == 'center' %} margin-inline: auto;{% endif %}">
+      {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.title, text: props.description, align: alignment, text_id: 'description' %}
 
       <div class="faq">
         {%- for block in blocks -%}

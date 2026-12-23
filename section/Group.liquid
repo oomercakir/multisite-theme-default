@@ -1,14 +1,11 @@
 {%- liquid
   assign color_scheme = props.color_scheme | default: 'scheme-1'
-  assign pad_top = props.padding_top | default: 64
-  assign pad_bottom = props.padding_bottom | default: 64
   assign gap = props.gap | default: 1.5
   assign max_width = props.max_width | default: 72
 -%}
 <section
   class="section group-section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px;
-         --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap" style="max-width:{{ max_width }}rem">
     <div class="group-section__stack" style="display:flex;flex-direction:column;gap:{{ gap }}rem">

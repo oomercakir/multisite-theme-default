@@ -1,0 +1,25 @@
+{%- comment -%}
+  Karo deseni (her karo 100 x 100). Şekil ve renk "seed" sayısından türetilir.
+  cover: açılış sahnesinde karonun üstünü marka rengiyle kapatan ikinci katman.
+{%- endcomment -%}
+{%- assign n = seed | default: 1 | times: 7919 | plus: 31 -%}
+{%- assign last_col = cols | minus: 1 -%}
+{%- assign last_row = rows | minus: 1 -%}
+{%- for y in (0..last_row) -%}
+  {%- for x in (0..last_col) -%}
+    {%- assign n = n | times: 16807 | modulo: 2147483647 -%}
+    {%- assign tone = n | modulo: 5 | plus: 1 -%}
+    {%- assign n = n | times: 16807 | modulo: 2147483647 -%}
+    {%- assign shape = n | modulo: 6 -%}
+<g transform="translate({{ x | times: 100 }} {{ y | times: 100 }})"><g class="tile"><g class="tile__in"><rect class="tile__box" width="100" height="100"/>
+    {%- case shape -%}
+      {%- when 0 -%}<rect class="a{{ tone }}" width="100.5" height="100.5"/>
+      {%- when 1 -%}<path class="a{{ tone }}" d="M0 0h100a100 100 0 0 1-100 100z"/>
+      {%- when 2 -%}<path class="a{{ tone }}" d="M100 100H0A100 100 0 0 1 100 0z"/>
+      {%- when 3 -%}<circle class="a{{ tone }}" cx="50" cy="50" r="50"/>
+      {%- when 4 -%}<path class="a{{ tone }}" d="M0 100V50a50 50 0 0 1 100 0v50z"/>
+      {%- else -%}<path class="a{{ tone }}" d="M0 0h100a50 50 0 0 1-100 0zM0 50h100a50 50 0 0 1-100 0z"/>
+    {%- endcase -%}
+</g></g>{% if cover %}<rect class="tile__cover" x="-.5" y="-.5" width="101" height="101"/>{% endif %}</g>
+  {%- endfor -%}
+{%- endfor -%}

@@ -1,30 +1,16 @@
 {%- liquid
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign alignment = props.alignment | default: 'left'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
   assign submit_label = props.submit_label | default: props.submitLabel | default: 'Gönder'
   assign form_key = props.form_key | default: props.formKey
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    <div style="{% if alignment == 'center' %}text-align: center; max-width: 42rem; margin: 0 auto;{% endif %}">
-      {%- if props.eyebrow or props.heading or props.description -%}
-        <div class="section__lead" style="margin-bottom: 2rem;">
-          {%- if props.eyebrow and props.eyebrow != blank -%}
-            <span class="eyebrow">{{ props.eyebrow | escape }}</span>
-          {%- endif -%}
-          {%- if props.heading and props.heading != blank -%}
-            <h2>{{ props.heading | escape }}</h2>
-          {%- endif -%}
-          {%- if props.description and props.description != blank -%}
-            <p style="margin-top: 0.5rem; opacity: 0.75;">{{ props.description | escape }}</p>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+    <div class="form-layout form-layout--{{ alignment }}">
+      {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.heading, text: props.description, align: alignment, title_id: 'heading', text_id: 'description' %}
 
       <form class="form" id="{{ section.id }}" enctype="multipart/form-data"
             method="post" action="/api/forms/{{ form_key | escape }}/submit">
@@ -35,7 +21,7 @@
         {%- endfor -%}
         <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true"
                style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
-        <div style="display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem;">
+        <div class="form-actions">
           <button class="btn btn--primary" type="submit">{{ submit_label | escape }}</button>
           <span class="form-status" role="status"></span>
         </div>

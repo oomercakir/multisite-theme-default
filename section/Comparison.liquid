@@ -1,0 +1,69 @@
+{%- comment -%} Seçenekleri yan yana karşılaştıran tablo. {%- endcomment -%}
+{%- assign column_count = 2 -%}
+{%- if props.column_c != blank -%}{%- assign column_count = 3 -%}{%- endif -%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap">
+    {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+    <div class="compare" tabindex="0" role="region" aria-label="{{ props.title | default: 'Karşılaştırma' | escape }}">
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">Konu</span></th><th scope="col" data-yt-bind="column_a">{{ props.column_a | escape }}</th><th scope="col" data-yt-bind="column_b">{{ props.column_b | escape }}</th>{%- if column_count == 3 -%}<th scope="col" data-yt-bind="column_c">{{ props.column_c | escape }}</th>{%- endif -%}</tr></thead>
+        <tbody>
+          {%- for block in blocks -%}
+            {%- if block.type == 'compare-row' -%}
+              <tr{{ block.editor_attributes }}><th scope="row" data-yt-bind="label">{{ block.settings.label | escape }}</th>
+                {%- assign cells = 'a,b,c' | split: ',' -%}
+                {%- for key in cells limit: column_count -%}
+                  {%- assign cell = block.settings[key] -%}
+                  <td data-yt-bind="{{ key }}">{%- if cell == 'Var' -%}{% render 'partial/icon', name: 'check' %}<span class="sr-only">Var</span>{%- elsif cell == blank or cell == 'Yok' -%}<span aria-hidden="true">–</span><span class="sr-only">Yok</span>{%- else -%}{{ cell | escape }}{%- endif -%}</td>
+                {%- endfor -%}
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Karşılaştırma tablosu",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "header", "label": "Sütunlar" },
+    { "type": "text", "id": "column_a", "label": "İlk sütun" },
+    { "type": "text", "id": "column_b", "label": "İkinci sütun" },
+    { "type": "text", "id": "column_c", "label": "Üçüncü sütun", "help": "Boşsa tabloda iki sütun olur." },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "blocks": [
+    {
+      "type": "compare-row", "name": "Satır", "max": 30,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Konu" },
+        { "type": "text", "id": "a", "label": "İlk sütun", "help": "Var yazarsanız onay işareti, Yok yazarsanız çizgi görünür." },
+        { "type": "text", "id": "b", "label": "İkinci sütun" },
+        { "type": "text", "id": "c", "label": "Üçüncü sütun" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Karşılaştırma",
+      "settings": { "title": "Hangisi size uygun", "column_a": "Standart", "column_b": "Kapsamlı", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "compare-row", "settings": { "label": "Teslim süresi", "a": "Yazın", "b": "Yazın" } },
+        { "type": "compare-row", "settings": { "label": "Destek", "a": "Yok", "b": "Var" } },
+        { "type": "compare-row", "settings": { "label": "Kapsam", "a": "Yazın", "b": "Yazın" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -2,14 +2,10 @@
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign alignment = props.alignment | default: 'left'
   assign max_width = props.max_width | default: 44
-  assign pad_top = props.padding_top | default: 64
-  assign pad_bottom = props.padding_bottom | default: 64
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px;
-         --section-padding-bottom: {{ pad_bottom }}px;
-         --richtext-max-width: {{ max_width }}rem;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}--richtext-max-width: {{ max_width }}rem;"
 >
   <div class="wrap">
     <div class="richtext richtext--{{ alignment }}">

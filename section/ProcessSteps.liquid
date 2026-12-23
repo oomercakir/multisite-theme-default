@@ -2,37 +2,29 @@
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign layout = props.layout | default: 'horizontal'
   assign alignment = props.alignment | default: 'left'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    {%- if props.eyebrow or props.title or props.description -%}
-      <div class="section__lead" style="margin-bottom: 2.5rem; {% if alignment == 'center' %}text-align: center;{% endif %}">
-        {%- if props.eyebrow and props.eyebrow != blank -%}
-          <span class="eyebrow">{{ props.eyebrow | escape }}</span>
-        {%- endif -%}
-        {%- if props.title and props.title != blank -%}
-          <h2>{{ props.title | escape }}</h2>
-        {%- endif -%}
-        {%- if props.description and props.description != blank -%}
-          <p style="margin-top: 0.5rem; opacity: 0.75; max-width: 42rem; {% if alignment == 'center' %}margin-left: auto; margin-right: auto;{% endif %}">{{ props.description | escape }}</p>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
+    {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.title, text: props.description, align: alignment, text_id: 'description' %}
 
-    <div class="process{% if layout == 'horizontal' %} process--horizontal{% endif %}">
+    <div class="process{% if layout == 'horizontal' %} process--horizontal{% elsif layout == 'stack' %} process--stack{% endif %}">
       {%- for block in blocks -%}
         {%- if block.type == 'process-step' -%}
           <div class="process__step"{{ block.editor_attributes }}>
+            {%- if layout == 'stack' -%}<div class="process__copy">{%- endif -%}
             {%- if block.settings.title and block.settings.title != blank -%}
-              <h3>{{ block.settings.title | escape }}</h3>
+              <h3 data-yt-bind="title">{{ block.settings.title | escape }}</h3>
             {%- endif -%}
             {%- if block.settings.description and block.settings.description != blank -%}
-              <p>{{ block.settings.description | escape }}</p>
+              <p data-yt-bind="description">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+            {%- if layout == 'stack' -%}
+              </div>
+              {%- assign seed = forloop.index | plus: 59 -%}
+              {% render 'partial/media', image: block.settings.image, alt: block.settings.title, seed: seed %}
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -54,7 +46,8 @@
     { "type": "header", "label": "Düzen" },
     { "type": "radio", "id": "layout", "label": "Düzen", "options": [
       { "label": "Yatay (sütun)", "value": "horizontal" },
-      { "label": "Dikey (liste)", "value": "vertical" }
+      { "label": "Dikey (liste)", "value": "vertical" },
+      { "label": "Kart destesi", "value": "stack" }
     ]},
     { "type": "alignment", "id": "alignment", "label": "Başlık hizalama" },
     { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px" },
@@ -82,6 +75,10 @@
         "layout": "vertical",
         "color_scheme": "scheme-1"
       }
+    },
+    {
+      "name": "Süreç — Kart destesi",
+      "settings": { "title": "Nasıl çalışıyoruz", "layout": "stack", "color_scheme": "scheme-1" }
     }
   ]
 }

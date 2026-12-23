@@ -1,0 +1,37 @@
+{%- comment -%} İç sayfaların başlığı. {%- endcomment -%}
+<section class="section page-header color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap">
+    {%- if props.back_label and props.back_label != blank -%}<a class="link" href="{{ props.back_url | default: '/' | safe_url }}">{% render 'partial/icon', name: 'back' %}{{ props.back_label | escape }}</a>{%- endif -%}
+    <h1 data-yt-bind="title">{{ props.title | default: page.title | escape }}</h1>
+    {%- if props.text and props.text != blank -%}<p data-yt-bind="text">{{ props.text | strip_html | escape }}</p>{%- endif -%}
+    {%- if props.show_image -%}{% render 'partial/media', image: props.image, alt: props.title, seed: 5, ratio: '21/9', note: 'Sayfa görseliniz', bind: 'image', eager: true %}{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sayfa başlığı",
+  "category": "Banner",
+  "settings": [
+    { "type": "header", "label": "İçerik" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "text", "label": "Kısa metin", "rows": 2, "bindable": true },
+    { "type": "text", "id": "back_label", "label": "Üst sayfa metni", "placeholder": "Hizmetler", "help": "Başlığın üstünde geri bağlantısı olarak görünür." },
+    { "type": "url", "id": "back_url", "label": "Üst sayfa bağlantısı", "visibleIf": "back_label" },
+    { "type": "header", "label": "Görsel" },
+    { "type": "toggle", "id": "show_image", "label": "Görsel göster" },
+    { "type": "image", "id": "image", "label": "Görsel", "visibleIf": "show_image", "bindable": true },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "presets": [
+    {
+      "name": "Sayfa başlığı",
+      "settings": { "title": "Sayfa başlığı", "text": "Bu sayfada ne bulacaklarını bir cümleyle anlatın.", "color_scheme": "scheme-1" }
+    }
+  ]
+}
+{% endschema %}

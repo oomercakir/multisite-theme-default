@@ -1,0 +1,68 @@
+[
+  {
+    "id": "logo",
+    "name": "Logo ve favicon",
+    "fields": {
+      "logo": { "type": "image", "label": "Logo", "help": "Şeffaf arka planlı PNG ya da SVG en iyi sonucu verir. Boş bırakırsanız firma adınız yazılır." },
+      "logo_width": { "type": "range", "label": "Logo genişliği", "min": 60, "max": 320, "step": 5, "suffix": "px", "default": 150 },
+      "favicon": { "type": "image", "label": "Favicon", "help": "Tarayıcı sekmesinde görünen küçük kare simge." }
+    }
+  },
+  {
+    "id": "typography",
+    "name": "Yazı",
+    "fields": {
+      "font_heading": { "type": "font_picker", "label": "Başlık yazı tipi", "default": "theme" },
+      "font_body": { "type": "font_picker", "label": "Metin yazı tipi", "default": "theme", "help": "Paragraflarda, menüde ve düğmelerde kullanılır." },
+      "font_size_base": { "type": "range", "label": "Metin boyutu", "min": 15, "max": 20, "step": 1, "suffix": "px", "default": 17 },
+      "heading_scale": { "type": "range", "label": "Başlık boyutu", "min": 80, "max": 120, "step": 5, "suffix": "%", "default": 100, "help": "Bütün başlıkları birlikte büyütür ya da küçültür." }
+    }
+  },
+  {
+    "id": "layout",
+    "name": "Düzen",
+    "fields": {
+      "content_width": { "type": "range", "label": "İçerik genişliği", "min": 64, "max": 90, "step": 1, "suffix": "rem", "default": 78 },
+      "spacing_density": {
+        "type": "radio", "label": "Bölüm boşlukları", "default": "normal",
+        "options": [
+          { "label": "Sıkı", "value": "compact" },
+          { "label": "Normal", "value": "normal" },
+          { "label": "Ferah", "value": "spacious" }
+        ]
+      },
+      "corners": {
+        "type": "radio", "label": "Köşeler", "default": "soft", "help": "Düğme, kart ve görsellerin köşeleri birlikte değişir.",
+        "options": [
+          { "label": "Keskin", "value": "sharp" },
+          { "label": "Yumuşak", "value": "soft" },
+          { "label": "Yuvarlak", "value": "round" }
+        ]
+      }
+    }
+  },
+  {
+    "id": "visuals",
+    "name": "Hareket ve çizimler",
+    "fields": {
+      "motion": {
+        "type": "radio", "label": "Hareket", "default": "full",
+        "help": "Canlı: sahneler ve büyüyen görseller. Sakin: yalnız kısa girişler. Hareketi azaltan ziyaretçilere her durumda kapalıdır.",
+        "options": [
+          { "label": "Canlı", "value": "full" },
+          { "label": "Sakin", "value": "calm" },
+          { "label": "Kapalı", "value": "off" }
+        ]
+      },
+      "placeholder_art": {
+        "type": "select", "label": "Yer tutucu çizim", "default": "blocks",
+        "help": "Kendi görsellerinizi yükleyene kadar boş alanlarda görünür. Renkleri sitenizden alır.",
+        "options": [
+          { "label": "Geometrik karolar", "value": "blocks" },
+          { "label": "Sofra", "value": "table" },
+          { "label": "Manzara", "value": "landscape" }
+        ]
+      }
+    }
+  }
+]

@@ -1,7 +1,5 @@
 {%- liquid
   assign color_scheme = props.color_scheme | default: 'scheme-1'
-  assign pad_top = props.padding_top | default: 64
-  assign pad_bottom = props.padding_bottom | default: 64
   assign gallery_field = props.gallery_field | default: 'gallery'
   assign variants_field = props.variants_field | default: 'variants'
   assign spec_field = props.spec_field | default: 'specs'
@@ -19,7 +17,7 @@
 {%- if entry -%}
   <section
     class="section entry-detail color-{{ color_scheme }}"
-    style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+    style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
   >
     <div class="wrap">
       {%- if show_title and entry.title and entry.title != blank -%}
@@ -27,7 +25,7 @@
       {%- endif -%}
 
       {%- if gallery and gallery.size > 0 -%}
-        <div class="swiper entry-detail__gallery" id="{{ sid }}" style="margin-top: 1.25rem;">
+        <div class="swiper entry-detail__gallery" id="{{ sid }}">
           <div class="swiper-wrapper">
             {%- for img in gallery -%}
               {%- if img and img != blank -%}
@@ -36,7 +34,6 @@
                     src="{{ img | image_url }}"
                     alt="{{ entry.title | escape }}"
                     loading="lazy"
-                    style="width: 100%; height: auto; display: block; border-radius: 12px; object-fit: cover;"
                   >
                 </div>
               {%- endif -%}
@@ -49,13 +46,13 @@
       {%- endif -%}
 
       {%- if specs and specs != blank -%}
-        <div class="entry-detail__specs" style="margin-top: 2rem;">
+        <div class="entry-detail__specs">
           <h2>{{ specs_title | escape }}</h2>
-          <dl style="display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin-top: 0.75rem;">
+          <dl class="facts">
             {%- for pair in specs -%}
               {%- if pair[1] and pair[1] != blank -%}
-                <dt style="font-weight: 600; opacity: 0.7;">{{ pair[0] | escape }}</dt>
-                <dd style="margin: 0;">{{ pair[1] | escape }}</dd>
+                <div><dt>{{ pair[0] | escape }}</dt>
+                <dd>{{ pair[1] | escape }}</dd></div>
               {%- endif -%}
             {%- endfor -%}
           </dl>
@@ -63,13 +60,13 @@
       {%- endif -%}
 
       {%- if variants and variants.size > 0 -%}
-        <div class="entry-detail__variants" style="margin-top: 2rem; overflow-x: auto;">
+        <div class="entry-detail__variants">
           <h2>{{ variants_title | escape }}</h2>
-          <table style="width: 100%; border-collapse: collapse; margin-top: 0.75rem;">
+          <div class="compare"><table>
             <thead>
               <tr>
                 {%- for pair in variants[0] -%}
-                  <th style="text-align: left; padding: 0.5rem 0.75rem; border-bottom: 2px solid currentColor; opacity: 0.7;">{{ pair[0] | escape }}</th>
+                  <th scope="col">{{ pair[0] | escape }}</th>
                 {%- endfor -%}
               </tr>
             </thead>
@@ -77,12 +74,12 @@
               {%- for v in variants -%}
                 <tr>
                   {%- for pair in variants[0] -%}
-                    <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid rgba(127,127,127,0.25);">{{ v[pair[0]] | escape }}</td>
+                    <td>{{ v[pair[0]] | escape }}</td>
                   {%- endfor -%}
                 </tr>
               {%- endfor -%}
             </tbody>
-          </table>
+          </table></div>
         </div>
       {%- endif -%}
     </div>
@@ -126,7 +123,7 @@
 {%- else -%}
   <section class="section">
     <div class="wrap">
-      <p style="opacity: 0.6;">İçerik detayı, sayfaya bir kayıt (entry) bağlı olduğunda görünür.</p>
+      <p class="empty">İçerik detayı, sayfaya bir kayıt (entry) bağlı olduğunda görünür.</p>
     </div>
   </section>
 {%- endif -%}

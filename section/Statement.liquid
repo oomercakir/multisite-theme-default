@@ -1,0 +1,26 @@
+{%- comment -%} Tek cümlelik büyük söz. {%- endcomment -%}
+<section class="section statement color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap"><p class="statement__text" data-yt-bind="text">{{ props.text | default: 'İşinize bakışınızı tek cümleyle anlatın.' | escape }}</p></div>
+</section>
+
+{% schema %}
+{
+  "name": "Büyük söz",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "İçerik" },
+    { "type": "textarea", "id": "text", "label": "Metin", "rows": 3, "bindable": true },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "presets": [
+    {
+      "name": "Büyük söz",
+      "settings": { "text": "İşinize bakışınızı tek cümleyle anlatın.", "color_scheme": "scheme-1" }
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{%- comment -%}
+  İkonlar. Yazıyla aynı renkte çizilir: render 'partial/icon', name: 'phone'
+{%- endcomment -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+{%- case name -%}
+  {%- when 'arrow' -%}<path d="M4 12h15M13 6l6 6-6 6"/>
+  {%- when 'chevron' -%}<path d="m6 9 6 6 6-6"/>
+  {%- when 'back' -%}<path d="M20 12H5M11 6l-6 6 6 6"/>
+  {%- when 'check' -%}<path d="m5 12.5 4.5 4.5L19 7.5"/>
+  {%- when 'minus' -%}<path d="M6 12h12"/>
+  {%- when 'image' -%}<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 17 5-4.5 4 3 3.5-4L21 16"/>
+  {%- when 'play' -%}<path d="M8 5.5v13l11-6.5z"/>
+  {%- when 'close' -%}<path d="M6 6l12 12M18 6 6 18"/>
+  {%- when 'phone' -%}<path d="M5 4h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 1.5v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1Z"/>
+  {%- when 'pin' -%}<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>
+  {%- when 'clock' -%}<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>
+  {%- when 'mail' -%}<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>
+  {%- when 'chat' -%}<path d="M4 5h16v11H10l-5 4v-4H4z"/>
+  {%- when 'calendar' -%}<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>
+  {%- when 'tool' -%}<path d="M14 6.5a4 4 0 0 0-5 5L3.5 17l3.5 3.5 5.5-5.5a4 4 0 0 0 5-5L15 12.5 11.5 9z"/>
+  {%- when 'shield' -%}<path d="M12 3 5 6v5.5c0 4.5 3 7.5 7 9.5 4-2 7-5 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>
+  {%- when 'person' -%}<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>
+  {%- when 'bed' -%}<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-8v5"/><circle cx="6.5" cy="11" r="1.5"/>
+  {%- when 'cup' -%}<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/>
+  {%- when 'wifi' -%}<path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 13a8 8 0 0 1 11 0M9.5 16.2a3.6 3.6 0 0 1 5 0"/><circle cx="12" cy="19" r=".6"/>
+  {%- when 'car' -%}<path d="M4 16v-3l2-5.5h12l2 5.5v3zM4 13h16"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>
+  {%- when 'water' -%}<path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+  {%- when 'leaf' -%}<path d="M5 19C4 10 9 5 20 4c0 11-5 16-13 14M5 20c2-5 5-8 9-10"/>
+  {%- when 'star' -%}<path d="m12 4 2.5 5.2 5.5.8-4 4 1 5.7-5-2.7-5 2.7 1-5.7-4-4 5.5-.8z"/>
+  {%- when 'search' -%}<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+  {%- when 'globe' -%}<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17"/>
+{%- endcase -%}
+</svg>

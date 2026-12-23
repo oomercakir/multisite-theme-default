@@ -3,8 +3,6 @@
   assign width = props.width | default: 'contained'
   assign ratio = props.ratio | default: '16/9'
   assign align = props.alignment | default: 'center'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
   assign url = props.video_url
   assign yt = ''
   assign vimeo = ''
@@ -29,16 +27,10 @@
 -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    {%- if props.eyebrow or props.title or props.subtitle -%}
-      <div class="section__lead{% if align == 'center' %} section__lead--center{% endif %}">
-        {%- if props.eyebrow and props.eyebrow != blank -%}<span class="eyebrow" data-yt-bind="eyebrow">{{ props.eyebrow | escape }}</span>{%- endif -%}
-        {%- if props.title and props.title != blank -%}<h2 data-yt-bind="title">{{ props.title | escape }}</h2>{%- endif -%}
-        {%- if props.subtitle and props.subtitle != blank -%}<p data-yt-bind="subtitle">{{ props.subtitle | escape }}</p>{%- endif -%}
-      </div>
-    {%- endif -%}
+    {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.title, text: props.subtitle, align: align %}
 
     <div class="video video--{{ width }}" style="--video-ratio: {{ ratio }};">
       {%- if mp4 != '' -%}

@@ -1,0 +1,41 @@
+{%- comment -%} Önce ve sonra: ziyaretçi çizgiyi sürükler ya da ok tuşlarını kullanır (asset/js/theme.js). {%- endcomment -%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap">
+    {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+    <div class="before-after" data-before-after>
+      {% render 'partial/media', image: props.before, alt: props.before_label, seed: 8, ratio: '16/9', note: 'Önceki görsel', bind: 'before' %}
+      {% render 'partial/media', image: props.after, alt: props.after_label, seed: 9, ratio: '16/9', bind: 'after' %}
+      <span class="before-after__label">{{ props.before_label | default: 'Önce' | escape }}</span>
+      <span class="before-after__label before-after__label--after">{{ props.after_label | default: 'Sonra' | escape }}</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırması">
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Önce ve sonra",
+  "category": "Görsel",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "header", "label": "Görseller" },
+    { "type": "image", "id": "before", "label": "Önceki görsel", "help": "İki görselin ölçüsü ve açısı aynı olsun." },
+    { "type": "image", "id": "after", "label": "Sonraki görsel" },
+    { "type": "text", "id": "before_label", "label": "Önceki etiket", "placeholder": "Önce" },
+    { "type": "text", "id": "after_label", "label": "Sonraki etiket", "placeholder": "Sonra" },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "presets": [
+    {
+      "name": "Önce ve sonra",
+      "settings": { "title": "Farkı görün", "color_scheme": "scheme-1" }
+    }
+  ]
+}
+{% endschema %}

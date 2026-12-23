@@ -1,0 +1,83 @@
+{%- comment -%} Sahneli açılış. Çizim ya da görsel, sayfa kayarken ekranı kaplar ve büyük söz gelir (asset/js/motion.js). Hareket yoksa iki ayrı bölüm gibi okunur. {%- endcomment -%}
+{%- liquid
+  assign kind = props.art | default: 'theme'
+  if kind == 'theme'
+    assign kind = settings.placeholder_art | default: 'blocks'
+  endif
+  if kind == 'landscape'
+    assign kind = 'window'
+  endif
+  if props.image and props.image != blank
+    assign kind = 'image'
+  endif
+-%}
+<section class="section scene scene--{{ kind }} color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="scene__inner">
+    <div class="scene__art" data-yt-bind="image">
+      {%- case kind -%}
+        {%- when 'image' -%}
+          <img src="{{ props.image | image_url: 'width=2400&quality=82&format=webp' }}" alt="" fetchpriority="high">
+          <div class="scene__shade"></div>
+        {%- when 'window' -%}
+          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">{% render 'partial/scene-window' %}</svg>
+        {%- when 'table' -%}
+          <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{% render 'partial/scene-table' %}</svg>
+        {%- else -%}
+          <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">{% render 'partial/art-tiles', seed: 11, cols: 12, rows: 7, cover: true %}</svg>
+      {%- endcase -%}
+    </div>
+    <div class="wrap scene__intro">
+      <div>
+        <h1 data-yt-bind="heading">{{ props.heading | default: site.name | escape }}</h1>
+        {%- if props.text and props.text != blank -%}<p data-yt-bind="text">{{ props.text | escape }}</p>{%- endif -%}
+        {% render 'partial/buttons', primary_label: props.primary_button_label, primary_url: props.primary_button_url, secondary_label: props.secondary_button_label, secondary_url: props.secondary_button_url %}
+      </div>
+    </div>
+    {%- if in_editor and kind != 'image' -%}
+      <p class="media__note">{% render 'partial/icon', name: 'image' %}<span>Ana görseliniz buraya gelecek</span></p>
+    {%- endif -%}
+    {%- if props.statement and props.statement != blank -%}
+      <div class="scene__statement"><div class="wrap"><p class="statement__text" data-yt-bind="statement">{{ props.statement | escape }}</p></div></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sahneli açılış",
+  "category": "Banner",
+  "settings": [
+    { "type": "header", "label": "İçerik" },
+    { "type": "text", "id": "heading", "label": "Ana başlık", "placeholder": "Ne yaptığınızı bir cümlede söyleyin", "bindable": true },
+    { "type": "textarea", "id": "text", "label": "Kısa metin", "rows": 2, "bindable": true },
+    { "type": "textarea", "id": "statement", "label": "Büyük söz", "rows": 2, "help": "Ziyaretçi kaydırınca ekranı kaplar. Boş bırakırsanız sahne kısa kalır.", "bindable": true },
+    { "type": "header", "label": "Görsel" },
+    { "type": "image", "id": "image", "label": "Ana görsel", "help": "Yatay bir fotoğraf seçin, en az 2000 piksel. Boşsa aşağıdaki çizim görünür." },
+    { "type": "select", "id": "art", "label": "Çizim", "options": [{"label": "Tema ayarındaki çizim", "value": "theme"}, {"label": "Geometrik karolar", "value": "blocks"}, {"label": "Pencereden manzara", "value": "window"}, {"label": "Sofra", "value": "table"}] },
+    { "type": "header", "label": "Düğmeler" },
+    { "type": "text", "id": "primary_button_label", "label": "Birincil düğme metni", "placeholder": "İletişime geçin" },
+    { "type": "url", "id": "primary_button_url", "label": "Birincil düğme bağlantısı", "visibleIf": "primary_button_label" },
+    { "type": "text", "id": "secondary_button_label", "label": "İkincil düğme metni", "visibleIf": "primary_button_label" },
+    { "type": "url", "id": "secondary_button_url", "label": "İkincil düğme bağlantısı", "visibleIf": "secondary_button_label" },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "presets": [
+    {
+      "name": "Sahne — Karolar",
+      "settings": { "heading": "Ne yaptığınızı bir cümlede söyleyin", "text": "Kime yardım ettiğinizi ve sizi neden seçtiklerini kısaca yazın.", "statement": "İşinize bakışınızı tek cümleyle anlatın.", "primary_button_label": "İletişime geçin", "primary_button_url": "/iletisim", "art": "blocks", "color_scheme": "scheme-1" }
+    },
+    {
+      "name": "Sahne — Pencere",
+      "settings": { "heading": "Ne yaptığınızı bir cümlede söyleyin", "text": "Kime yardım ettiğinizi ve sizi neden seçtiklerini kısaca yazın.", "statement": "İşinize bakışınızı tek cümleyle anlatın.", "primary_button_label": "İletişime geçin", "primary_button_url": "/iletisim", "art": "window", "color_scheme": "scheme-1" }
+    },
+    {
+      "name": "Sahne — Sofra",
+      "settings": { "heading": "Ne yaptığınızı bir cümlede söyleyin", "text": "Kime yardım ettiğinizi ve sizi neden seçtiklerini kısaca yazın.", "statement": "İşinize bakışınızı tek cümleyle anlatın.", "primary_button_label": "İletişime geçin", "primary_button_url": "/iletisim", "art": "table", "color_scheme": "scheme-2" }
+    }
+  ]
+}
+{% endschema %}

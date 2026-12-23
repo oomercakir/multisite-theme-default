@@ -1,0 +1,16 @@
+{%- comment -%}
+  Görsel alanı: görsel varsa onu, yoksa yer tutucu çizimi gösterir.
+  image, alt, seed, kind (partial/art), ratio ("4/3"), note ("Proje görseliniz"),
+  bind (canlı editörde tıklanınca açılacak ayar), eager (ilk ekranda true).
+  "buraya gelecek" notu yalnız canlı editörde çıkar; ziyaretçi görmez.
+{%- endcomment -%}
+<div class="media{% if class %} {{ class }}{% endif %}"{% if ratio %} style="--ratio: {{ ratio }}"{% endif %}{% if bind %} data-yt-bind="{{ bind }}"{% endif %}>
+  {%- if image and image != blank -%}
+    <img src="{{ image | image_url: 'width=1400&quality=82&format=webp' }}" alt="{{ alt | escape }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+  {%- else -%}
+    {%- render 'partial/art', kind: kind, seed: seed -%}
+    {%- if note and in_editor -%}
+      <p class="media__note">{% render 'partial/icon', name: 'image' %}<span>{{ note | escape }} buraya gelecek</span></p>
+    {%- endif -%}
+  {%- endif -%}
+</div>

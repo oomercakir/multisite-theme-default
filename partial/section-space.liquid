@@ -1,0 +1,3 @@
+{%- comment -%} Müşterinin verdiği bölüm boşlukları. Boş bırakılırsa theme.css'teki ekrana göre değişen boşluk geçerlidir. {%- endcomment -%}
+{%- if top != nil and top != blank -%}--section-padding-top: {{ top | plus: 0 }}px; {% endif -%}
+{%- if bottom != nil and bottom != blank -%}--section-padding-bottom: {{ bottom | plus: 0 }}px; {% endif -%}

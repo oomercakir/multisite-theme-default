@@ -2,22 +2,14 @@
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign columns = props.columns | default: '3'
   assign alignment = props.alignment | default: 'center'
-  assign pad_top = props.padding_top | default: 80
-  assign pad_bottom = props.padding_bottom | default: 80
   assign sid = 'ct-' | append: section.id
 -%}
 <section
   class="section counter color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
   <div class="wrap">
-    {%- if props.eyebrow or props.title or props.description -%}
-      <div class="section__lead" style="margin-bottom: 2rem; {% if alignment == 'center' %}text-align: center;{% endif %}">
-        {%- if props.eyebrow and props.eyebrow != blank -%}<span class="eyebrow">{{ props.eyebrow | escape }}</span>{%- endif -%}
-        {%- if props.title and props.title != blank -%}<h2>{{ props.title | escape }}</h2>{%- endif -%}
-        {%- if props.description and props.description != blank -%}<p style="margin-top:0.5rem;opacity:0.75;">{{ props.description | escape }}</p>{%- endif -%}
-      </div>
-    {%- endif -%}
+    {% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.title, text: props.description, align: alignment, text_id: 'description' %}
 
     <div class="counter__grid counter__grid--{{ columns }}" id="{{ sid }}">
       {%- for block in blocks -%}
@@ -26,7 +18,7 @@
             <div class="counter__value"
                  data-target="{{ block.settings.value | default: 0 }}"
                  data-prefix="{{ block.settings.prefix | escape }}"
-                 data-suffix="{{ block.settings.suffix | escape }}">{{ block.settings.prefix | escape }}0{{ block.settings.suffix | escape }}</div>
+                 data-suffix="{{ block.settings.suffix | escape }}">{{ block.settings.prefix | escape }}{% if block.settings.value and block.settings.value != 0 %}{{ block.settings.value }}{% else %}00{% endif %}{{ block.settings.suffix | escape }}</div>
             {%- if block.settings.label and block.settings.label != blank -%}
               <div class="counter__label">{{ block.settings.label | escape }}</div>
             {%- endif -%}
@@ -44,6 +36,7 @@
   function fmt(el, n){ return (el.dataset.prefix||'') + Math.round(n).toLocaleString('tr-TR') + (el.dataset.suffix||''); }
   function run(el){
     var target = parseFloat(el.dataset.target) || 0;
+    if(!target) return;
     if(reduce){ el.textContent = fmt(el, target); return; }
     var start = null, dur = 1400;
     function step(t){ if(!start) start = t; var p = Math.min((t-start)/dur, 1);

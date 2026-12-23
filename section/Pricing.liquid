@@ -1,0 +1,62 @@
+{%- comment -%} Fiyat paketleri. {%- endcomment -%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap">
+    {% render 'partial/section-lead', title: props.title, text: props.subtitle %}
+    <div class="plans">
+      {%- for block in blocks -%}
+        {%- if block.type == 'plan' -%}
+          <article class="plan{% if block.settings.featured %} plan--featured{% endif %}"{{ block.editor_attributes }}>
+            <h3 data-yt-bind="name">{{ block.settings.name | escape }}</h3>
+            {%- if block.settings.text and block.settings.text != blank -%}<p data-yt-bind="text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- if block.settings.price and block.settings.price != blank -%}<p class="plan__price"><strong data-yt-bind="price">{{ block.settings.price | escape }}</strong> <span data-yt-bind="period">{{ block.settings.period | escape }}</span></p>{%- endif -%}
+            {%- if block.settings.features and block.settings.features != blank -%}<div data-yt-bind="features">{{ block.settings.features | sanitize_html }}</div>{%- endif -%}
+            {%- if block.settings.button_label and block.settings.button_label != blank -%}<a class="btn {% if block.settings.featured %}btn--primary{% else %}btn--secondary{% endif %}" data-yt-bind="button_label" href="{{ block.settings.button_url | default: '#' | safe_url }}">{{ block.settings.button_label | escape }}</a>{%- endif -%}
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fiyat paketleri",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "blocks": [
+    {
+      "type": "plan", "name": "Paket", "max": 6,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ad", "bindable": true },
+        { "type": "text", "id": "text", "label": "Kısa açıklama", "bindable": true },
+        { "type": "text", "id": "price", "label": "Fiyat", "placeholder": "₺1.500", "bindable": true },
+        { "type": "text", "id": "period", "label": "Dönem", "placeholder": "aylık" },
+        { "type": "richtext", "id": "features", "label": "Neler dahil" },
+        { "type": "toggle", "id": "featured", "label": "Öne çıkar" },
+        { "type": "text", "id": "button_label", "label": "Düğme metni" },
+        { "type": "url", "id": "button_url", "label": "Düğme bağlantısı", "visibleIf": "button_label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Üç paket",
+      "settings": { "title": "Paketler", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "plan", "settings": { "name": "Başlangıç", "price": "₺0", "period": "aylık", "text": "Kime uygun olduğunu yazın.", "features": "<ul><li>Neyin dahil olduğunu yazın</li><li>Süreyi ya da adedi belirtin</li><li>Desteğin kapsamını ekleyin</li></ul>", "button_label": "Bilgi alın", "button_url": "/iletisim" } },
+        { "type": "plan", "settings": { "name": "Standart", "price": "₺0", "period": "aylık", "text": "Kime uygun olduğunu yazın.", "features": "<ul><li>Neyin dahil olduğunu yazın</li><li>Süreyi ya da adedi belirtin</li><li>Desteğin kapsamını ekleyin</li></ul>", "button_label": "Bilgi alın", "button_url": "/iletisim", "featured": true } },
+        { "type": "plan", "settings": { "name": "Kapsamlı", "price": "₺0", "period": "aylık", "text": "Kime uygun olduğunu yazın.", "features": "<ul><li>Neyin dahil olduğunu yazın</li><li>Süreyi ya da adedi belirtin</li><li>Desteğin kapsamını ekleyin</li></ul>", "button_label": "Bilgi alın", "button_url": "/iletisim" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

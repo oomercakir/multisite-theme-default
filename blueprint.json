@@ -1,0 +1,1393 @@
+{
+  "version": 1,
+  "collections": [
+    {
+      "key": "services",
+      "name": "Hizmetler",
+      "fields": [
+        {
+          "name": "summary",
+          "label": "Kısa açıklama",
+          "type": "textarea"
+        },
+        {
+          "name": "cover",
+          "label": "Görsel",
+          "type": "image"
+        },
+        {
+          "name": "headline",
+          "label": "Tanıtım başlığı",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "label": "Tanıtım yazısı",
+          "type": "richtext"
+        }
+      ]
+    },
+    {
+      "key": "projects",
+      "name": "Projeler",
+      "fields": [
+        {
+          "name": "summary",
+          "label": "Kısa açıklama",
+          "type": "textarea"
+        },
+        {
+          "name": "cover",
+          "label": "Görsel",
+          "type": "image"
+        },
+        {
+          "name": "service",
+          "label": "Hizmet",
+          "type": "text"
+        },
+        {
+          "name": "client",
+          "label": "Müşteri",
+          "type": "text"
+        },
+        {
+          "name": "year",
+          "label": "Yıl",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "label": "Proje yazısı",
+          "type": "richtext"
+        }
+      ]
+    },
+    {
+      "key": "blog_posts",
+      "name": "Blog yazıları",
+      "fields": [
+        {
+          "name": "excerpt",
+          "label": "Özet",
+          "type": "textarea"
+        },
+        {
+          "name": "cover",
+          "label": "Kapak görseli",
+          "type": "image"
+        },
+        {
+          "name": "topic",
+          "label": "Konu",
+          "type": "text"
+        },
+        {
+          "name": "author",
+          "label": "Yazan",
+          "type": "text"
+        },
+        {
+          "name": "body",
+          "label": "Yazı",
+          "type": "richtext"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "/",
+      "title": "Ana sayfa",
+      "template": "home",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s1",
+            "type": "HeroScene",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "heading": "İşiniz için güvenilir çözüm ortağı",
+              "text": "Firmanızın ne yaptığını ve kimlere hizmet verdiğini bir iki cümleyle anlatın.",
+              "statement": "Müşterilerinize verdiğiniz sözü buraya, kısa ve iddialı bir cümleyle yazın.",
+              "art": "theme",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Hizmetleri inceleyin",
+              "secondary_button_url": "/hizmetler"
+            }
+          },
+          {
+            "id": "s2",
+            "type": "LogoStrip",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Birlikte çalıştığınız firmaların logolarını buraya ekleyin.",
+              "show_names": true
+            },
+            "blocks": [
+              {
+                "id": "s2-b1",
+                "type": "logo",
+                "settings": {
+                  "alt": "Logo adı"
+                }
+              },
+              {
+                "id": "s2-b2",
+                "type": "logo",
+                "settings": {
+                  "alt": "Logo adı"
+                }
+              },
+              {
+                "id": "s2-b3",
+                "type": "logo",
+                "settings": {
+                  "alt": "Logo adı"
+                }
+              },
+              {
+                "id": "s2-b4",
+                "type": "logo",
+                "settings": {
+                  "alt": "Logo adı"
+                }
+              },
+              {
+                "id": "s2-b5",
+                "type": "logo",
+                "settings": {
+                  "alt": "Logo adı"
+                }
+              },
+              {
+                "id": "s2-b6",
+                "type": "logo",
+                "settings": {
+                  "alt": "Logo adı"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s3",
+            "type": "CollectionList",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Neler yapıyoruz?",
+              "collectionKey": "services",
+              "subtitleField": "summary",
+              "imageField": "cover",
+              "layout": "big",
+              "limit": 6,
+              "sort": "default"
+            }
+          },
+          {
+            "id": "s4",
+            "type": "CollectionList",
+            "settings": {
+              "collectionKey": "projects",
+              "subtitleField": "summary",
+              "imageField": "cover",
+              "badgeField": "service",
+              "sort": "default",
+              "show_art": true,
+              "title": "Öne çıkan projeler",
+              "subtitle": "En iyi işlerinizi başa koyun.",
+              "layout": "reel",
+              "limit": 6,
+              "link_label": "Bütün projeler",
+              "link_url": "/projeler",
+              "color_scheme": "scheme-3"
+            }
+          },
+          {
+            "id": "s5",
+            "type": "ProcessSteps",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Nasıl çalışıyoruz?",
+              "description": "İlk görüşmeden teslim sonrasına dört adım.",
+              "layout": "stack",
+              "alignment": "left"
+            },
+            "blocks": [
+              {
+                "id": "s5-b1",
+                "type": "process-step",
+                "settings": {
+                  "title": "Dinliyoruz",
+                  "description": "İhtiyacınızı ve hedefinizi konuşuyoruz."
+                }
+              },
+              {
+                "id": "s5-b2",
+                "type": "process-step",
+                "settings": {
+                  "title": "Planlıyoruz",
+                  "description": "Kapsam, takvim ve bütçeyi yazıya döküyoruz."
+                }
+              },
+              {
+                "id": "s5-b3",
+                "type": "process-step",
+                "settings": {
+                  "title": "Uyguluyoruz",
+                  "description": "İşi yapıyor, sizi düzenli bilgilendiriyoruz."
+                }
+              },
+              {
+                "id": "s5-b4",
+                "type": "process-step",
+                "settings": {
+                  "title": "Yanınızda kalıyoruz",
+                  "description": "Teslimden sonra destek veriyoruz."
+                }
+              }
+            ]
+          },
+          {
+            "id": "s6",
+            "type": "Counter",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "columns": "3",
+              "alignment": "left"
+            },
+            "blocks": [
+              {
+                "id": "s6-b1",
+                "type": "counter-item",
+                "settings": {
+                  "value": 0,
+                  "label": "Tamamlanan proje"
+                }
+              },
+              {
+                "id": "s6-b2",
+                "type": "counter-item",
+                "settings": {
+                  "value": 0,
+                  "label": "Yıllık deneyim"
+                }
+              },
+              {
+                "id": "s6-b3",
+                "type": "counter-item",
+                "settings": {
+                  "value": 0,
+                  "label": "Ekip üyesi"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s7",
+            "type": "Marquee",
+            "settings": {
+              "size": "large",
+              "color_scheme": "scheme-4"
+            },
+            "blocks": [
+              {
+                "id": "s7-b1",
+                "type": "marquee-item",
+                "settings": {
+                  "text": "Danışmanlık",
+                  "link_url": "/hizmetler/danismanlik"
+                }
+              },
+              {
+                "id": "s7-b2",
+                "type": "marquee-item",
+                "settings": {
+                  "text": "Planlama",
+                  "link_url": "/hizmetler/planlama"
+                }
+              },
+              {
+                "id": "s7-b3",
+                "type": "marquee-item",
+                "settings": {
+                  "text": "Uygulama",
+                  "link_url": "/hizmetler/uygulama"
+                }
+              },
+              {
+                "id": "s7-b4",
+                "type": "marquee-item",
+                "settings": {
+                  "text": "Destek",
+                  "link_url": "/hizmetler/destek"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s8",
+            "type": "Testimonials",
+            "settings": {
+              "color_scheme": "scheme-1"
+            },
+            "blocks": [
+              {
+                "id": "s8-b1",
+                "type": "testimonial",
+                "settings": {
+                  "quote": "Müşterinizin sizinle ilgili en sevdiğiniz cümlesini buraya koyun.",
+                  "name": "Ad Soyad",
+                  "role": "Görevi, firması"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s9",
+            "type": "Faq",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Sık sorulan sorular",
+              "alignment": "left"
+            },
+            "blocks": [
+              {
+                "id": "s9-b1",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Teklif almak ücretli mi?",
+                  "answer": "Yanıtınızı buraya yazın. Ücretsizse bunu ilk cümlede söyleyin."
+                }
+              },
+              {
+                "id": "s9-b2",
+                "type": "faq-item",
+                "settings": {
+                  "question": "İş ne kadar sürer?",
+                  "answer": "Ortalama süreyi ve süreyi değiştiren etkenleri yazın."
+                }
+              },
+              {
+                "id": "s9-b3",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Hangi bölgelere hizmet veriyorsunuz?",
+                  "answer": "Çalıştığınız illeri ya da ülkeleri yazın."
+                }
+              },
+              {
+                "id": "s9-b4",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Teslimden sonra destek veriyor musunuz?",
+                  "answer": "Destek kapsamınızı ve süresini anlatın."
+                }
+              }
+            ]
+          },
+          {
+            "id": "s10",
+            "type": "Cta",
+            "settings": {
+              "heading": "İşinizi birlikte planlayalım",
+              "body": "Neye ihtiyacınız olduğunu anlatın, size uygun bir teklif hazırlayalım.",
+              "alignment": "left",
+              "show_art": true,
+              "color_scheme": "scheme-2",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Projelere bakın",
+              "secondary_button_url": "/projeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/hizmetler",
+      "title": "Hizmetler",
+      "template": "page",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s11",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Hizmetler",
+              "text": "İlk görüşmeden teslim sonrasına kadar aynı ekiple çalışırsınız."
+            }
+          },
+          {
+            "id": "s12",
+            "type": "CollectionList",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "collectionKey": "services",
+              "subtitleField": "summary",
+              "imageField": "cover",
+              "columns": "2",
+              "limit": 12,
+              "sort": "default",
+              "show_art": true
+            }
+          },
+          {
+            "id": "s13",
+            "type": "IconFeatures",
+            "settings": {
+              "title": "Neden bizimle çalışmalı?",
+              "columns": "3",
+              "color_scheme": "scheme-5"
+            },
+            "blocks": [
+              {
+                "id": "s13-b1",
+                "type": "feature",
+                "settings": {
+                  "icon": "chat",
+                  "title": "Tek muhatap",
+                  "text": "Müşterinizin kiminle konuşacağını ve nasıl ulaşacağını yazın."
+                }
+              },
+              {
+                "id": "s13-b2",
+                "type": "feature",
+                "settings": {
+                  "icon": "calendar",
+                  "title": "Net takvim",
+                  "text": "Verdiğiniz süreyi nasıl tuttuğunuzu anlatın."
+                }
+              },
+              {
+                "id": "s13-b3",
+                "type": "feature",
+                "settings": {
+                  "icon": "shield",
+                  "title": "Güvence",
+                  "text": "İşin arkasında nasıl durduğunuzu yazın."
+                }
+              }
+            ]
+          },
+          {
+            "id": "s14",
+            "type": "Faq",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Sık sorulan sorular",
+              "alignment": "left"
+            },
+            "blocks": [
+              {
+                "id": "s14-b1",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Teklif almak ücretli mi?",
+                  "answer": "Yanıtınızı buraya yazın. Ücretsizse bunu ilk cümlede söyleyin."
+                }
+              },
+              {
+                "id": "s14-b2",
+                "type": "faq-item",
+                "settings": {
+                  "question": "İş ne kadar sürer?",
+                  "answer": "Ortalama süreyi ve süreyi değiştiren etkenleri yazın."
+                }
+              },
+              {
+                "id": "s14-b3",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Hangi bölgelere hizmet veriyorsunuz?",
+                  "answer": "Çalıştığınız illeri ya da ülkeleri yazın."
+                }
+              },
+              {
+                "id": "s14-b4",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Teslimden sonra destek veriyor musunuz?",
+                  "answer": "Destek kapsamınızı ve süresini anlatın."
+                }
+              }
+            ]
+          },
+          {
+            "id": "s15",
+            "type": "Cta",
+            "settings": {
+              "heading": "İşinizi birlikte planlayalım",
+              "body": "Neye ihtiyacınız olduğunu anlatın, size uygun bir teklif hazırlayalım.",
+              "alignment": "left",
+              "show_art": true,
+              "color_scheme": "scheme-2",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Projelere bakın",
+              "secondary_button_url": "/projeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/projeler",
+      "title": "Projeler",
+      "template": "page",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s16",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Projeler",
+              "text": "Yaptığınız işleri burada toplayın. Ziyaretçi hizmete göre süzebilir."
+            }
+          },
+          {
+            "id": "s17",
+            "type": "CollectionList",
+            "settings": {
+              "collectionKey": "projects",
+              "subtitleField": "summary",
+              "imageField": "cover",
+              "badgeField": "service",
+              "sort": "default",
+              "show_art": true,
+              "columns": "3",
+              "limit": 12,
+              "show_filter": true,
+              "color_scheme": "scheme-1"
+            }
+          },
+          {
+            "id": "s18",
+            "type": "Cta",
+            "settings": {
+              "heading": "İşinizi birlikte planlayalım",
+              "body": "Neye ihtiyacınız olduğunu anlatın, size uygun bir teklif hazırlayalım.",
+              "alignment": "left",
+              "show_art": true,
+              "color_scheme": "scheme-2",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Projelere bakın",
+              "secondary_button_url": "/projeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/fiyatlar",
+      "title": "Fiyatlar",
+      "template": "page",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s19",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Fiyatlar",
+              "text": "Paketlerinizi ve fiyatlarınızı buraya yazın. Fiyat vermiyorsanız bu sayfayı kapatabilirsiniz."
+            }
+          },
+          {
+            "id": "s20",
+            "type": "Pricing",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Size uygun paketi seçin"
+            },
+            "blocks": [
+              {
+                "id": "s20-b1",
+                "type": "plan",
+                "settings": {
+                  "name": "Başlangıç",
+                  "price": "₺0",
+                  "period": "işe göre",
+                  "text": "Küçük işler için.",
+                  "features": "<ul><li>İlk görüşme</li><li>Yazılı teklif</li><li>E-posta desteği</li></ul>",
+                  "button_label": "Teklif alın",
+                  "button_url": "/iletisim",
+                  "featured": false
+                }
+              },
+              {
+                "id": "s20-b2",
+                "type": "plan",
+                "settings": {
+                  "name": "Standart",
+                  "price": "₺0",
+                  "period": "işe göre",
+                  "text": "Çoğu firma için.",
+                  "features": "<ul><li>Başlangıç paketindekiler</li><li>Proje planı</li><li>Telefon desteği</li></ul>",
+                  "button_label": "Teklif alın",
+                  "button_url": "/iletisim",
+                  "featured": true
+                }
+              },
+              {
+                "id": "s20-b3",
+                "type": "plan",
+                "settings": {
+                  "name": "Kapsamlı",
+                  "price": "₺0",
+                  "period": "işe göre",
+                  "text": "Büyük ve uzun süreli işler için.",
+                  "features": "<ul><li>Standart paketindekiler</li><li>Size ayrılmış uzman</li><li>Öncelikli destek</li></ul>",
+                  "button_label": "Teklif alın",
+                  "button_url": "/iletisim",
+                  "featured": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "s21",
+            "type": "Comparison",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Paketleri karşılaştırın",
+              "column_a": "Başlangıç",
+              "column_b": "Standart",
+              "column_c": "Kapsamlı"
+            },
+            "blocks": [
+              {
+                "id": "s21-b1",
+                "type": "compare-row",
+                "settings": {
+                  "label": "İlk görüşme",
+                  "a": "Var",
+                  "b": "Var",
+                  "c": "Var"
+                }
+              },
+              {
+                "id": "s21-b2",
+                "type": "compare-row",
+                "settings": {
+                  "label": "Proje planı",
+                  "a": "Yok",
+                  "b": "Var",
+                  "c": "Var"
+                }
+              },
+              {
+                "id": "s21-b3",
+                "type": "compare-row",
+                "settings": {
+                  "label": "Telefon desteği",
+                  "a": "Yok",
+                  "b": "Var",
+                  "c": "Var"
+                }
+              },
+              {
+                "id": "s21-b4",
+                "type": "compare-row",
+                "settings": {
+                  "label": "Öncelikli destek",
+                  "a": "Yok",
+                  "b": "Yok",
+                  "c": "Var"
+                }
+              },
+              {
+                "id": "s21-b5",
+                "type": "compare-row",
+                "settings": {
+                  "label": "Dönüş süresi",
+                  "a": "00 saat",
+                  "b": "00 saat",
+                  "c": "00 saat"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s22",
+            "type": "Faq",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Sık sorulan sorular",
+              "alignment": "left"
+            },
+            "blocks": [
+              {
+                "id": "s22-b1",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Teklif almak ücretli mi?",
+                  "answer": "Yanıtınızı buraya yazın. Ücretsizse bunu ilk cümlede söyleyin."
+                }
+              },
+              {
+                "id": "s22-b2",
+                "type": "faq-item",
+                "settings": {
+                  "question": "İş ne kadar sürer?",
+                  "answer": "Ortalama süreyi ve süreyi değiştiren etkenleri yazın."
+                }
+              },
+              {
+                "id": "s22-b3",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Hangi bölgelere hizmet veriyorsunuz?",
+                  "answer": "Çalıştığınız illeri ya da ülkeleri yazın."
+                }
+              },
+              {
+                "id": "s22-b4",
+                "type": "faq-item",
+                "settings": {
+                  "question": "Teslimden sonra destek veriyor musunuz?",
+                  "answer": "Destek kapsamınızı ve süresini anlatın."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/hakkimizda",
+      "title": "Hakkımızda",
+      "template": "page",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s23",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Hakkımızda",
+              "text": "Firmanızı, nasıl başladığınızı ve bugün ne yaptığınızı kısaca anlatın.",
+              "show_image": true
+            }
+          },
+          {
+            "id": "s24",
+            "type": "Statement",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "text": "Neye inandığınızı ve müşterilerinize ne söz verdiğinizi bu büyük metinde, bir iki cümleyle söyleyin."
+            }
+          },
+          {
+            "id": "s25",
+            "type": "Timeline",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Bugüne nasıl geldik?"
+            },
+            "blocks": [
+              {
+                "id": "s25-b1",
+                "type": "timeline-item",
+                "settings": {
+                  "date": "20XX",
+                  "heading": "Kuruluş",
+                  "text": "<p>Firmanın nasıl kurulduğunu anlatın.</p>"
+                }
+              },
+              {
+                "id": "s25-b2",
+                "type": "timeline-item",
+                "settings": {
+                  "date": "20XX",
+                  "heading": "İlk büyük iş",
+                  "text": "<p>Sizi ileri taşıyan işi yazın.</p>"
+                }
+              },
+              {
+                "id": "s25-b3",
+                "type": "timeline-item",
+                "settings": {
+                  "date": "20XX",
+                  "heading": "Bugün",
+                  "text": "<p>Şimdi nerede olduğunuzu anlatın.</p>"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s26",
+            "type": "Team",
+            "settings": {
+              "title": "Ekibimiz",
+              "subtitle": "Müşterileriniz kiminle çalışacağını görsün.",
+              "columns": "4",
+              "show_art": true,
+              "color_scheme": "scheme-5"
+            },
+            "blocks": [
+              {
+                "id": "s26-b1",
+                "type": "team-member",
+                "settings": {
+                  "name": "Ad Soyad",
+                  "role": "Görevi"
+                }
+              },
+              {
+                "id": "s26-b2",
+                "type": "team-member",
+                "settings": {
+                  "name": "Ad Soyad",
+                  "role": "Görevi"
+                }
+              },
+              {
+                "id": "s26-b3",
+                "type": "team-member",
+                "settings": {
+                  "name": "Ad Soyad",
+                  "role": "Görevi"
+                }
+              },
+              {
+                "id": "s26-b4",
+                "type": "team-member",
+                "settings": {
+                  "name": "Ad Soyad",
+                  "role": "Görevi"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s27",
+            "type": "Cta",
+            "settings": {
+              "heading": "İşinizi birlikte planlayalım",
+              "body": "Neye ihtiyacınız olduğunu anlatın, size uygun bir teklif hazırlayalım.",
+              "alignment": "left",
+              "show_art": true,
+              "color_scheme": "scheme-2",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Projelere bakın",
+              "secondary_button_url": "/projeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/blog",
+      "title": "Blog",
+      "template": "page",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s28",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": "Blog",
+              "text": "Müşterilerinizin sık sorduğu konuları yazın."
+            }
+          },
+          {
+            "id": "s29",
+            "type": "CollectionList",
+            "settings": {
+              "collectionKey": "blog_posts",
+              "subtitleField": "excerpt",
+              "imageField": "cover",
+              "badgeField": "topic",
+              "sort": "default",
+              "show_art": true,
+              "columns": "3",
+              "limit": 12,
+              "show_filter": true,
+              "color_scheme": "scheme-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/hizmetler/[slug]",
+      "title": "Hizmet detayı",
+      "template": "page",
+      "is_template": false,
+      "dynamic_collection_key": "services",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s30",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": {
+                "$bind": "entry.title"
+              },
+              "text": {
+                "$bind": "entry.data.summary"
+              },
+              "back_label": "Hizmetler",
+              "back_url": "/hizmetler"
+            }
+          },
+          {
+            "id": "s31",
+            "type": "Split",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "show_art": true
+            },
+            "blocks": [
+              {
+                "id": "s31-b1",
+                "type": "split-row",
+                "settings": {
+                  "heading": {
+                    "$bind": "entry.data.headline"
+                  },
+                  "text": {
+                    "$bind": "entry.data.body"
+                  },
+                  "image": {
+                    "$bind": "entry.data.cover"
+                  },
+                  "media_side": "right",
+                  "link_label": "Teklif alın",
+                  "link_url": "/iletisim"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s32",
+            "type": "IconFeatures",
+            "settings": {
+              "title": "Bu hizmette neler var?",
+              "columns": "3",
+              "color_scheme": "scheme-5"
+            },
+            "blocks": [
+              {
+                "id": "s32-b1",
+                "type": "feature",
+                "settings": {
+                  "icon": "chat",
+                  "title": "İlk görüşme",
+                  "text": "Hedefinizi ve beklentinizi konuşuruz."
+                }
+              },
+              {
+                "id": "s32-b2",
+                "type": "feature",
+                "settings": {
+                  "icon": "calendar",
+                  "title": "Yol haritası",
+                  "text": "Yapılacakları sıraya koyarız."
+                }
+              },
+              {
+                "id": "s32-b3",
+                "type": "feature",
+                "settings": {
+                  "icon": "check",
+                  "title": "Düzenli kontrol",
+                  "text": "İlerlemeyi birlikte gözden geçiririz."
+                }
+              }
+            ]
+          },
+          {
+            "id": "s33",
+            "type": "Testimonials",
+            "settings": {
+              "color_scheme": "scheme-1"
+            },
+            "blocks": [
+              {
+                "id": "s33-b1",
+                "type": "testimonial",
+                "settings": {
+                  "quote": "Müşterinizin sizinle ilgili en sevdiğiniz cümlesini buraya koyun.",
+                  "name": "Ad Soyad",
+                  "role": "Görevi, firması"
+                }
+              }
+            ]
+          },
+          {
+            "id": "s34",
+            "type": "Cta",
+            "settings": {
+              "heading": "İşinizi birlikte planlayalım",
+              "body": "Neye ihtiyacınız olduğunu anlatın, size uygun bir teklif hazırlayalım.",
+              "alignment": "left",
+              "show_art": true,
+              "color_scheme": "scheme-2",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Projelere bakın",
+              "secondary_button_url": "/projeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/projeler/[slug]",
+      "title": "Proje detayı",
+      "template": "page",
+      "is_template": false,
+      "dynamic_collection_key": "projects",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s35",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": {
+                "$bind": "entry.title"
+              },
+              "text": {
+                "$bind": "entry.data.summary"
+              },
+              "back_label": "Projeler",
+              "back_url": "/projeler",
+              "show_image": true,
+              "image": {
+                "$bind": "entry.data.cover"
+              }
+            }
+          },
+          {
+            "id": "s36",
+            "type": "Article",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "content": {
+                "$bind": "entry.data.body"
+              }
+            },
+            "blocks": [
+              {
+                "id": "s36-b1",
+                "type": "fact",
+                "settings": {
+                  "label": "Müşteri",
+                  "value": {
+                    "$bind": "entry.data.client"
+                  }
+                }
+              },
+              {
+                "id": "s36-b2",
+                "type": "fact",
+                "settings": {
+                  "label": "Hizmet",
+                  "value": {
+                    "$bind": "entry.data.service"
+                  }
+                }
+              },
+              {
+                "id": "s36-b3",
+                "type": "fact",
+                "settings": {
+                  "label": "Yıl",
+                  "value": {
+                    "$bind": "entry.data.year"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "s37",
+            "type": "CollectionList",
+            "settings": {
+              "collectionKey": "projects",
+              "subtitleField": "summary",
+              "imageField": "cover",
+              "badgeField": "service",
+              "sort": "default",
+              "show_art": true,
+              "title": "Diğer projeler",
+              "layout": "carousel",
+              "limit": 6,
+              "color_scheme": "scheme-5"
+            }
+          },
+          {
+            "id": "s38",
+            "type": "Cta",
+            "settings": {
+              "heading": "İşinizi birlikte planlayalım",
+              "body": "Neye ihtiyacınız olduğunu anlatın, size uygun bir teklif hazırlayalım.",
+              "alignment": "left",
+              "show_art": true,
+              "color_scheme": "scheme-2",
+              "primary_button_label": "Teklif alın",
+              "primary_button_url": "/iletisim",
+              "secondary_button_label": "Projelere bakın",
+              "secondary_button_url": "/projeler"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "slug": "/blog/[slug]",
+      "title": "Blog yazısı",
+      "template": "BlogPosting",
+      "is_template": false,
+      "dynamic_collection_key": "blog_posts",
+      "document": {
+        "version": 2,
+        "sections": [
+          {
+            "id": "s39",
+            "type": "PageHeader",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "title": {
+                "$bind": "entry.title"
+              },
+              "text": {
+                "$bind": "entry.data.excerpt"
+              },
+              "back_label": "Blog",
+              "back_url": "/blog",
+              "show_image": true,
+              "image": {
+                "$bind": "entry.data.cover"
+              }
+            }
+          },
+          {
+            "id": "s40",
+            "type": "Article",
+            "settings": {
+              "color_scheme": "scheme-1",
+              "content": {
+                "$bind": "entry.data.body"
+              }
+            },
+            "blocks": [
+              {
+                "id": "s40-b1",
+                "type": "fact",
+                "settings": {
+                  "label": "Yazan",
+                  "value": {
+                    "$bind": "entry.data.author"
+                  }
+                }
+              },
+              {
+                "id": "s40-b2",
+                "type": "fact",
+                "settings": {
+                  "label": "Konu",
+                  "value": {
+                    "$bind": "entry.data.topic"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "s41",
+            "type": "CollectionList",
+            "settings": {
+              "collectionKey": "blog_posts",
+              "subtitleField": "excerpt",
+              "imageField": "cover",
+              "badgeField": "topic",
+              "sort": "default",
+              "show_art": true,
+              "title": "Diğer yazılar",
+              "layout": "carousel",
+              "limit": 6,
+              "color_scheme": "scheme-5"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "seed": [
+    {
+      "collection_key": "services",
+      "entries": [
+        {
+          "title": "Danışmanlık",
+          "slug": "danismanlik",
+          "data": {
+            "summary": "İhtiyacınızı dinler, size uygun yolu birlikte belirleriz.",
+            "headline": "Karar vermeden önce resmin tamamını görün",
+            "body": "<p>Bu hizmetin kimler için uygun olduğunu ve sonunda ne elde edeceklerini anlatın.</p><ul><li>Hizmetin ilk maddesini yazın</li><li>İkinci maddeyi yazın</li><li>Üçüncü maddeyi yazın</li></ul>"
+          }
+        },
+        {
+          "title": "Planlama",
+          "slug": "planlama",
+          "data": {
+            "summary": "Kapsamı, takvimi ve bütçeyi baştan netleştiririz.",
+            "headline": "İşe başlamadan önce her adımı bilin",
+            "body": "<p>Bu hizmetin kimler için uygun olduğunu ve sonunda ne elde edeceklerini anlatın.</p><ul><li>Hizmetin ilk maddesini yazın</li><li>İkinci maddeyi yazın</li><li>Üçüncü maddeyi yazın</li></ul>"
+          }
+        },
+        {
+          "title": "Uygulama",
+          "slug": "uygulama",
+          "data": {
+            "summary": "İşi planladığımız gibi yapar, gelişmeleri sizinle paylaşırız.",
+            "headline": "İşin nerede olduğunu her an bilin",
+            "body": "<p>Bu hizmetin kimler için uygun olduğunu ve sonunda ne elde edeceklerini anlatın.</p><ul><li>Hizmetin ilk maddesini yazın</li><li>İkinci maddeyi yazın</li><li>Üçüncü maddeyi yazın</li></ul>"
+          }
+        },
+        {
+          "title": "Destek",
+          "slug": "destek",
+          "data": {
+            "summary": "Teslimden sonra da sorularınızı yanıtlar, bakımı üstleniriz.",
+            "headline": "Teslimden sonra da yalnız kalmayın",
+            "body": "<p>Bu hizmetin kimler için uygun olduğunu ve sonunda ne elde edeceklerini anlatın.</p><ul><li>Hizmetin ilk maddesini yazın</li><li>İkinci maddeyi yazın</li><li>Üçüncü maddeyi yazın</li></ul>"
+          }
+        }
+      ]
+    },
+    {
+      "collection_key": "projects",
+      "entries": [
+        {
+          "title": "Örnek proje 1",
+          "slug": "ornek-proje-1",
+          "data": {
+            "summary": "Projeyi bir cümleyle anlatın.",
+            "service": "Danışmanlık",
+            "client": "Müşteri adı",
+            "year": "20XX",
+            "body": "<h2>İhtiyaç</h2><p>Müşteriniz size neden geldi? Çözülmesi gereken sorunu anlatın.</p><h2>Çözüm</h2><p>Neler yaptığınızı sırasıyla yazın. Teknik ayrıntıyı az tutun.</p><blockquote>Müşterinizin projeyle ilgili bir cümlesini buraya koyun.</blockquote><h2>Sonuç</h2><p>İşin sonunda ne değişti? Varsa ölçtüğünüz sonuçları ekleyin.</p>"
+          }
+        },
+        {
+          "title": "Örnek proje 2",
+          "slug": "ornek-proje-2",
+          "data": {
+            "summary": "Projeyi bir cümleyle anlatın.",
+            "service": "Planlama",
+            "client": "Müşteri adı",
+            "year": "20XX",
+            "body": "<h2>İhtiyaç</h2><p>Müşteriniz size neden geldi? Çözülmesi gereken sorunu anlatın.</p><h2>Çözüm</h2><p>Neler yaptığınızı sırasıyla yazın. Teknik ayrıntıyı az tutun.</p><blockquote>Müşterinizin projeyle ilgili bir cümlesini buraya koyun.</blockquote><h2>Sonuç</h2><p>İşin sonunda ne değişti? Varsa ölçtüğünüz sonuçları ekleyin.</p>"
+          }
+        },
+        {
+          "title": "Örnek proje 3",
+          "slug": "ornek-proje-3",
+          "data": {
+            "summary": "Projeyi bir cümleyle anlatın.",
+            "service": "Uygulama",
+            "client": "Müşteri adı",
+            "year": "20XX",
+            "body": "<h2>İhtiyaç</h2><p>Müşteriniz size neden geldi? Çözülmesi gereken sorunu anlatın.</p><h2>Çözüm</h2><p>Neler yaptığınızı sırasıyla yazın. Teknik ayrıntıyı az tutun.</p><blockquote>Müşterinizin projeyle ilgili bir cümlesini buraya koyun.</blockquote><h2>Sonuç</h2><p>İşin sonunda ne değişti? Varsa ölçtüğünüz sonuçları ekleyin.</p>"
+          }
+        },
+        {
+          "title": "Örnek proje 4",
+          "slug": "ornek-proje-4",
+          "data": {
+            "summary": "Projeyi bir cümleyle anlatın.",
+            "service": "Destek",
+            "client": "Müşteri adı",
+            "year": "20XX",
+            "body": "<h2>İhtiyaç</h2><p>Müşteriniz size neden geldi? Çözülmesi gereken sorunu anlatın.</p><h2>Çözüm</h2><p>Neler yaptığınızı sırasıyla yazın. Teknik ayrıntıyı az tutun.</p><blockquote>Müşterinizin projeyle ilgili bir cümlesini buraya koyun.</blockquote><h2>Sonuç</h2><p>İşin sonunda ne değişti? Varsa ölçtüğünüz sonuçları ekleyin.</p>"
+          }
+        },
+        {
+          "title": "Örnek proje 5",
+          "slug": "ornek-proje-5",
+          "data": {
+            "summary": "Projeyi bir cümleyle anlatın.",
+            "service": "Danışmanlık",
+            "client": "Müşteri adı",
+            "year": "20XX",
+            "body": "<h2>İhtiyaç</h2><p>Müşteriniz size neden geldi? Çözülmesi gereken sorunu anlatın.</p><h2>Çözüm</h2><p>Neler yaptığınızı sırasıyla yazın. Teknik ayrıntıyı az tutun.</p><blockquote>Müşterinizin projeyle ilgili bir cümlesini buraya koyun.</blockquote><h2>Sonuç</h2><p>İşin sonunda ne değişti? Varsa ölçtüğünüz sonuçları ekleyin.</p>"
+          }
+        },
+        {
+          "title": "Örnek proje 6",
+          "slug": "ornek-proje-6",
+          "data": {
+            "summary": "Projeyi bir cümleyle anlatın.",
+            "service": "Planlama",
+            "client": "Müşteri adı",
+            "year": "20XX",
+            "body": "<h2>İhtiyaç</h2><p>Müşteriniz size neden geldi? Çözülmesi gereken sorunu anlatın.</p><h2>Çözüm</h2><p>Neler yaptığınızı sırasıyla yazın. Teknik ayrıntıyı az tutun.</p><blockquote>Müşterinizin projeyle ilgili bir cümlesini buraya koyun.</blockquote><h2>Sonuç</h2><p>İşin sonunda ne değişti? Varsa ölçtüğünüz sonuçları ekleyin.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "collection_key": "blog_posts",
+      "entries": [
+        {
+          "title": "Doğru iş ortağını nasıl seçersiniz?",
+          "slug": "dogru-is-ortagini-nasil-secersiniz",
+          "data": {
+            "excerpt": "Teklifleri karşılaştırırken bakılacak noktalar.",
+            "topic": "Rehber",
+            "author": "Ad Soyad",
+            "body": "<p>Yazıya okurun sorusuyla başlayın. İlk paragrafta kısa yanıtı verin.</p><h2>Teklifleri nasıl karşılaştırmalısınız?</h2><p>Yalnız toplam fiyata bakmayın. Neyin dahil olduğunu, teslim tarihini ve destek süresini yan yana yazın.</p><h2>Hangi soruları sormalısınız?</h2><p>Benzer bir iş yapıp yapmadıklarını, işi kimin yürüteceğini ve gecikme olursa ne yapacaklarını sorun.</p><blockquote>Önemli bir cümleyi böyle öne çıkarabilirsiniz.</blockquote>"
+          }
+        },
+        {
+          "title": "Projeye başlamadan önce neleri hazırlamalısınız?",
+          "slug": "projeye-baslamadan-once",
+          "data": {
+            "excerpt": "İşi hızlandıran kısa bir hazırlık listesi.",
+            "topic": "Rehber",
+            "author": "Ad Soyad",
+            "body": "<p>Yazıya okurun sorusuyla başlayın. İlk paragrafta kısa yanıtı verin.</p><h2>Alt başlık</h2><p>Konuyu bir örnekle anlatın. Uzun paragrafları bölün.</p><h2>Alt başlık</h2><p>Okurun şimdi ne yapabileceğini yazarak bitirin.</p>"
+          }
+        },
+        {
+          "title": "Bizden haberler",
+          "slug": "bizden-haberler",
+          "data": {
+            "excerpt": "Firmanızdaki gelişmeleri burada paylaşın.",
+            "topic": "Duyuru",
+            "author": "Ad Soyad",
+            "body": "<p>Yazıya okurun sorusuyla başlayın. İlk paragrafta kısa yanıtı verin.</p><h2>Alt başlık</h2><p>Konuyu bir örnekle anlatın. Uzun paragrafları bölün.</p><h2>Alt başlık</h2><p>Okurun şimdi ne yapabileceğini yazarak bitirin.</p>"
+          }
+        },
+        {
+          "title": "Sık yapılan hatalar",
+          "slug": "sik-yapilan-hatalar",
+          "data": {
+            "excerpt": "Sektörünüzde en çok karşılaştığınız hataları yazın.",
+            "topic": "İpucu",
+            "author": "Ad Soyad",
+            "body": "<p>Yazıya okurun sorusuyla başlayın. İlk paragrafta kısa yanıtı verin.</p><h2>Alt başlık</h2><p>Konuyu bir örnekle anlatın. Uzun paragrafları bölün.</p><h2>Alt başlık</h2><p>Okurun şimdi ne yapabileceğini yazarak bitirin.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}

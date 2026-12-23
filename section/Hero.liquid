@@ -2,18 +2,15 @@
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign alignment = props.alignment | default: 'center'
   assign min_height = props.min_height | default: 28
-  assign pad_top = props.padding_top | default: 96
-  assign pad_bottom = props.padding_bottom | default: 96
+  assign layout = props.layout | default: 'banner'
   assign has_media = false
-  if props.image and props.image != blank
+  if layout == 'banner' and props.image and props.image != blank
     assign has_media = true
   endif
 -%}
 <section
-  class="section hero hero--{{ alignment }} color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px;
-         --section-padding-bottom: {{ pad_bottom }}px;
-         --hero-min-height: {{ min_height }}rem;"
+  class="section hero hero--{% if layout == 'split' %}split{% else %}{{ alignment }}{% endif %} color-{{ color_scheme }}"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}--hero-min-height: {{ min_height }}rem;"
 >
   {%- if has_media -%}
     <div class="hero__media" data-yt-bind="image" style="background-image: url('{{ props.image | image_url: 'width=1920&quality=80&format=webp' }}');"></div>
@@ -25,22 +22,15 @@
       {%- if props.eyebrow and props.eyebrow != blank -%}
         <span class="eyebrow" data-yt-bind="eyebrow">{{ props.eyebrow | escape }}</span>
       {%- endif -%}
-
       <h1 data-yt-bind="heading">{{ props.heading | default: site.name | escape }}</h1>
-
       {%- if props.subtitle and props.subtitle != blank -%}
         <p class="hero__subtitle" data-yt-bind="subtitle">{{ props.subtitle | escape }}</p>
       {%- endif -%}
-
-      {%- if props.primary_button_label and props.primary_button_label != blank -%}
-        <div class="hero__actions">
-          <a class="btn btn--primary" data-yt-bind="primary_button_label" href="{{ props.primary_button_url | default: '#' | safe_url }}">{{ props.primary_button_label | escape }}</a>
-          {%- if props.secondary_button_label and props.secondary_button_label != blank -%}
-            <a class="btn btn--secondary" data-yt-bind="secondary_button_label" href="{{ props.secondary_button_url | default: '#' | safe_url }}">{{ props.secondary_button_label | escape }}</a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
+      {% render 'partial/buttons', primary_label: props.primary_button_label, primary_url: props.primary_button_url, secondary_label: props.secondary_button_label, secondary_url: props.secondary_button_url %}
     </div>
+    {%- if layout == 'split' -%}
+      {% render 'partial/media', image: props.image, alt: props.heading, seed: 3, note: 'Tanıtım görseliniz', bind: 'image', eager: true %}
+    {%- endif -%}
   </div>
 </section>
 
@@ -50,19 +40,23 @@
   "category": "Banner",
   "settings": [
     { "type": "header", "label": "İçerik" },
-    { "type": "text", "id": "eyebrow", "label": "Üst başlık (eyebrow)", "placeholder": "YENİ", "maxLength": 40 },
+    { "type": "text", "id": "eyebrow", "label": "Üst başlık (eyebrow)", "placeholder": "Yeni", "maxLength": 40 },
     { "type": "text", "id": "heading", "label": "Ana başlık", "bindable": true, "placeholder": "Sitenize hoş geldiniz" },
     { "type": "textarea", "id": "subtitle", "label": "Alt başlık", "rows": 2, "bindable": true },
 
     { "type": "header", "label": "Düzen" },
-    { "type": "alignment", "id": "alignment", "label": "Hizalama" },
+    { "type": "radio", "id": "layout", "label": "Düzen", "options": [
+      { "label": "Görsel arkada", "value": "banner" },
+      { "label": "Görsel yanda", "value": "split" }
+    ]},
+    { "type": "alignment", "id": "alignment", "label": "Hizalama", "help": "Görsel arkadayken geçerlidir." },
     { "type": "range", "id": "min_height", "label": "Minimum yükseklik", "min": 16, "max": 56, "step": 2, "suffix": "rem" },
     { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 240, "step": 8, "suffix": "px" },
     { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 240, "step": 8, "suffix": "px" },
 
     { "type": "header", "label": "Görsel" },
-    { "type": "image", "id": "image", "label": "Arkaplan görseli" },
-    { "type": "paragraph", "content": "Görsel eklenirse otomatik koyu kaplama uygulanır, metin beyaz görünür." },
+    { "type": "image", "id": "image", "label": "Görsel" },
+    { "type": "paragraph", "content": "Görsel arkadaysa üzerine koyu bir perde gelir ve yazı beyaz görünür." },
 
     { "type": "header", "label": "Butonlar" },
     { "type": "text", "id": "primary_button_label", "label": "Birincil buton metni", "placeholder": "Keşfet" },
@@ -89,7 +83,7 @@
     {
       "name": "Hero — Sola yaslı",
       "settings": {
-        "eyebrow": "YENİ",
+        "eyebrow": "Yeni",
         "heading": "Daha geniş hikâye",
         "subtitle": "Sola yaslı düzen, görsel ve metin dengesi için ideal.",
         "alignment": "left",
@@ -99,6 +93,17 @@
         "primary_button_url": "/",
         "secondary_button_label": "İletişim",
         "secondary_button_url": "/iletisim"
+      }
+    },
+    {
+      "name": "Hero — Görsel yanda",
+      "settings": {
+        "layout": "split",
+        "heading": "Ne yaptığınızı bir cümlede söyleyin",
+        "subtitle": "Kime yardım ettiğinizi ve sizi neden seçtiklerini kısaca yazın.",
+        "color_scheme": "scheme-1",
+        "primary_button_label": "İletişime geçin",
+        "primary_button_url": "/iletisim"
       }
     }
   ]

@@ -1,0 +1,11 @@
+{%- comment -%} Birincil ve ikincil düğme. İkisi de boşsa hiçbir şey basmaz. {%- endcomment -%}
+{%- if primary_label != blank or secondary_label != blank -%}
+<div class="actions">
+  {%- if primary_label and primary_label != blank -%}
+    <a class="btn btn--primary" data-yt-bind="primary_button_label" href="{{ primary_url | default: '#' | safe_url }}">{{ primary_label | escape }}</a>
+  {%- endif -%}
+  {%- if secondary_label and secondary_label != blank -%}
+    <a class="btn btn--secondary" data-yt-bind="secondary_button_label" href="{{ secondary_url | default: '#' | safe_url }}">{{ secondary_label | escape }}</a>
+  {%- endif -%}
+</div>
+{%- endif -%}

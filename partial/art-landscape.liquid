@@ -1,0 +1,57 @@
+{%- comment -%}
+  Yer tutucu çizim: tepeler, oda, deniz kıyısı (400 x 300).
+{%- endcomment -%}
+{%- assign pick = seed | default: 0 | modulo: 6 -%}
+{%- case pick -%}
+{%- when 0 -%}
+<circle class="a4" cx="160" cy="112.3" r="42.5"/>
+<path class="a2" d="M0 152.3C90 102.3 170 132.3 240 146.3S350 92.3 400 118.3V300H0z"/>
+<path class="a3" d="M0 192.3C110 156.3 210 214.3 400 166.3V300H0z"/>
+<path class="a5" d="M0 244.3C130 214.3 270 264.3 400 228.3V300H0z"/>
+<path class="a1" fill-rule="evenodd" d="M0 0H400V300H0zM110 300V150a90 90 0 0 1 180 0v150z"/>
+{%- when 1 -%}
+<path class="a1" d="M41.9 190V95a52 52 0 0 1 104 0v95z"/>
+<path class="a4" d="M65.9 150a28 28 0 0 1 56 0z"/>
+<path class="a3" d="M41.9 150q50-16 104 0v40H41.9z"/>
+<path class="a2" d="M0 252H400V300H0z"/>
+<rect class="a5" x="196" y="128" width="190" height="120" rx="14"/>
+<rect class="a1" x="182" y="196" width="218" height="66" rx="10"/>
+<rect class="a0" x="212" y="172" width="66" height="34" rx="12"/>
+<rect class="a0" x="298" y="172" width="66" height="34" rx="12"/>
+<path class="a3" d="M182 226q110-24 218 0v36H182z"/>
+<path class="a4" d="M163.9 168h34l8 26h-50z"/>
+<path class="a5" d="M177.9 194h6v66h-6z"/>
+{%- when 2 -%}
+<path class="a4" d="M0 190H400V300H0z"/>
+<path class="a3" d="M0 132q50-14 100 0t100 0 100 0 100 0v66q-50 16-100 0t-100 0-100 0-100 0z"/>
+<g transform="rotate(-6.8 235 200)">
+<path class="a5" d="M120 172a112 112 0 0 1 224 0z"/>
+<path class="a1" d="M176 172a56 112 0 0 1 112 0z"/>
+<path class="a-ink" d="M229 172h6v96h-6z"/>
+</g>
+<path class="a1" d="M70 262l96-14 40 14-96 16z"/>
+<circle class="a1" cx="82.4" cy="62" r="26"/>
+{%- when 3 -%}
+<circle class="a4" cx="174.9" cy="110.6" r="40.8"/>
+<path class="a2" d="M0 150.6C90 100.6 170 130.6 240 144.6S350 90.6 400 116.6V300H0z"/>
+<path class="a3" d="M0 190.6C110 154.6 210 212.6 400 164.6V300H0z"/>
+<path class="a5" d="M0 242.6C130 212.6 270 262.6 400 226.6V300H0z"/>
+<path class="a1" fill-rule="evenodd" d="M0 0H400V300H0zM110 300V150a90 90 0 0 1 180 0v150z"/>
+{%- when 4 -%}
+<circle class="a4" cx="185.5" cy="128.4" r="51.9"/>
+<path class="a2" d="M0 168.4C90 118.4 170 148.4 240 162.4S350 108.4 400 134.4V300H0z"/>
+<path class="a3" d="M0 208.4C110 172.4 210 230.4 400 182.4V300H0z"/>
+<path class="a5" d="M0 260.4C130 230.4 270 280.4 400 244.4V300H0z"/>
+{%- when 5 -%}
+<path class="a1" d="M49.3 190V95a52 52 0 0 1 104 0v95z"/>
+<path class="a4" d="M73.3 150a28 28 0 0 1 56 0z"/>
+<path class="a3" d="M49.3 150q50-16 104 0v40H49.3z"/>
+<path class="a2" d="M0 252H400V300H0z"/>
+<rect class="a5" x="196" y="128" width="190" height="120" rx="14"/>
+<rect class="a1" x="182" y="196" width="218" height="66" rx="10"/>
+<rect class="a0" x="212" y="172" width="66" height="34" rx="12"/>
+<rect class="a0" x="298" y="172" width="66" height="34" rx="12"/>
+<path class="a3" d="M182 226q110-24 218 0v36H182z"/>
+<path class="a4" d="M171.3 168h34l8 26h-50z"/>
+<path class="a5" d="M185.3 194h6v66h-6z"/>
+{%- endcase -%}

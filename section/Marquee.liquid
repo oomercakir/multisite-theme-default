@@ -2,25 +2,35 @@
   assign color_scheme = props.color_scheme | default: 'scheme-1'
   assign speed = props.speed | default: 'normal'
   assign direction = props.direction | default: 'left'
-  assign pad_top = props.padding_top | default: 48
-  assign pad_bottom = props.padding_bottom | default: 48
+  assign size = props.size | default: 'small'
   assign pause = props.pause_on_hover
   if props.pause_on_hover == nil
     assign pause = true
   endif
 -%}
+{%- if size == 'large' -%}
+<section class="section ribbon color-{{ color_scheme }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="ribbon__track">
+    {%- for copy in (1..3) -%}
+      {%- for block in blocks -%}
+        {%- if block.type == 'marquee-item' -%}
+          {%- assign seed = forloop.index | plus: 69 -%}
+          {%- if block.settings.link_url and block.settings.link_url != blank -%}
+            <a class="ribbon__item" href="{{ block.settings.link_url | safe_url }}"{% if copy > 1 %} aria-hidden="true" tabindex="-1"{% endif %}>{{ block.settings.text | escape }}{% render 'partial/media', image: block.settings.image, seed: seed %}</a>
+          {%- else -%}
+            <span class="ribbon__item"{% if copy > 1 %} aria-hidden="true"{% endif %}>{{ block.settings.text | escape }}{% render 'partial/media', image: block.settings.image, seed: seed %}</span>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- else -%}
 <section
   class="section color-{{ color_scheme }}"
-  style="--section-padding-top: {{ pad_top }}px; --section-padding-bottom: {{ pad_bottom }}px;"
+  style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}"
 >
-  {%- if props.eyebrow or props.title -%}
-    <div class="wrap">
-      <div class="section__lead section__lead--center">
-        {%- if props.eyebrow and props.eyebrow != blank -%}<span class="eyebrow" data-yt-bind="eyebrow">{{ props.eyebrow | escape }}</span>{%- endif -%}
-        {%- if props.title and props.title != blank -%}<h2 data-yt-bind="title">{{ props.title | escape }}</h2>{%- endif -%}
-      </div>
-    </div>
-  {%- endif -%}
+  <div class="wrap">{% render 'partial/section-lead', eyebrow: props.eyebrow, title: props.title %}</div>
 
   <div class="marquee marquee--{{ speed }} marquee--{{ direction }}{% if pause %} marquee--pause{% endif %}" role="marquee" aria-label="{{ props.title | default: 'Kayan şerit' | escape }}">
     <div class="marquee__track">
@@ -29,11 +39,13 @@
       {%- for block in blocks -%}{%- if block.type == 'marquee-item' -%}{% render 'block/marquee-item', block: block, dup: true %}{%- endif -%}{%- endfor -%}
     </div>
   </div>
+  <div class="wrap"><button type="button" class="marquee__pause" data-marquee-pause hidden>Durdur</button></div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "Marquee (Kayan şerit)",
+  "name": "Kayan şerit",
   "category": "Görsel",
   "settings": [
     { "type": "header", "label": "Başlık (opsiyonel)" },
@@ -41,6 +53,10 @@
     { "type": "text", "id": "title", "label": "Bölüm başlığı" },
 
     { "type": "header", "label": "Hareket" },
+    { "type": "radio", "id": "size", "label": "Boyut", "options": [
+      { "label": "Küçük, sürekli akar", "value": "small" },
+      { "label": "Dev, kaydırdıkça akar", "value": "large" }
+    ], "help": "Dev boyutta hız, yön ve bölüm başlığı kullanılmaz." },
     { "type": "select", "id": "speed", "label": "Hız", "options": [
       { "label": "Yavaş", "value": "slow" },
       { "label": "Normal", "value": "normal" },
@@ -72,6 +88,15 @@
         { "type": "marquee-item", "settings": { "text": "Strateji" } },
         { "type": "marquee-item", "settings": { "text": "İçerik" } },
         { "type": "marquee-item", "settings": { "text": "Marka" } }
+      ]
+    },
+    {
+      "name": "Dev yazı",
+      "settings": { "size": "large", "color_scheme": "scheme-4" },
+      "blocks": [
+        { "type": "marquee-item", "settings": { "text": "Öne çıkan işiniz" } },
+        { "type": "marquee-item", "settings": { "text": "Uzmanlığınız" } },
+        { "type": "marquee-item", "settings": { "text": "Sözünüz" } }
       ]
     }
   ]

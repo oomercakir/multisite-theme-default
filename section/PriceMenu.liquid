@@ -1,0 +1,58 @@
+{%- comment -%} Ürün ve fiyat listesi: menü, bakım listesi, hizmet fiyatları. Her grup için bir bölüm ekleyin. {%- endcomment -%}
+<section class="section color-{{ props.color_scheme | default: 'scheme-1' }}" style="{% render 'partial/section-space', top: props.padding_top, bottom: props.padding_bottom %}">
+  <div class="wrap price-menu">
+    <div>{% render 'partial/section-lead', title: props.title, text: props.subtitle %}</div>
+    <ul class="price-menu__list">
+      {%- for block in blocks -%}
+        {%- if block.type == 'price-item' -%}
+          <li class="price-menu__item"{{ block.editor_attributes }}>
+            <h3 data-yt-bind="name">{{ block.settings.name | escape }}</h3>
+            {%- if block.settings.price and block.settings.price != blank -%}<span class="price-menu__price" data-yt-bind="price">{{ block.settings.price | escape }}</span>{%- endif -%}
+            {%- if block.settings.text and block.settings.text != blank -%}<p data-yt-bind="text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            {%- if block.settings.tag and block.settings.tag != blank -%}<p class="price-menu__tag" data-yt-bind="tag">{{ block.settings.tag | escape }}</p>{%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fiyat listesi",
+  "category": "İçerik",
+  "settings": [
+    { "type": "header", "label": "Başlık" },
+    { "type": "text", "id": "title", "label": "Başlık", "bindable": true },
+    { "type": "textarea", "id": "subtitle", "label": "Alt metin", "rows": 2, "bindable": true },
+    { "type": "header", "label": "Boşluk", "advanced": true },
+    { "type": "range", "id": "padding_top", "label": "Üst boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "range", "id": "padding_bottom", "label": "Alt boşluk", "min": 0, "max": 200, "step": 8, "suffix": "px", "advanced": true },
+    { "type": "header", "label": "Renk" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Renk şeması" }
+  ],
+  "blocks": [
+    {
+      "type": "price-item", "name": "Ürün", "max": 40,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ad", "bindable": true },
+        { "type": "text", "id": "price", "label": "Fiyat", "placeholder": "₺250", "bindable": true },
+        { "type": "textarea", "id": "text", "label": "Açıklama", "rows": 2, "bindable": true },
+        { "type": "text", "id": "tag", "label": "Etiket", "placeholder": "Vejetaryen" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fiyat listesi",
+      "settings": { "title": "Başlangıçlar", "subtitle": "Bu grubu bir cümleyle anlatın.", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "price-item", "settings": { "name": "Ürün adı", "price": "₺0", "text": "İçindekileri ya da kapsamını yazın." } },
+        { "type": "price-item", "settings": { "name": "Ürün adı", "price": "₺0", "text": "İçindekileri ya da kapsamını yazın." } },
+        { "type": "price-item", "settings": { "name": "Ürün adı", "price": "₺0", "text": "İçindekileri ya da kapsamını yazın." } },
+        { "type": "price-item", "settings": { "name": "Ürün adı", "price": "₺0", "text": "İçindekileri ya da kapsamını yazın." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
