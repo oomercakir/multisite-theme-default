@@ -1,4 +1,4 @@
-# multisite-theme-default
+# Smyrna
 
 Default starter theme for the [multisite-cms](https://github.com/oomercakir/multisite-cms-platform) platform.
 
@@ -32,7 +32,7 @@ only when motion is on. Visitors who ask their device for less motion get none o
 ## Usage
 
 The platform `pnpm pull-themes` script clones this repo into a local
-`.theme-cache/temel/` and bundles the file contents into
+`.theme-cache/smyrna/` and bundles the file contents into
 `starter-themes.data.ts`. New tenants get a per-site copy on signup;
 existing tenants see a "Tema güncellemesi mevcut" banner when this
 repo gets new commits.
