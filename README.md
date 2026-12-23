@@ -32,7 +32,7 @@ only when motion is on. Visitors who ask their device for less motion get none o
 ## Usage
 
 The platform `pnpm pull-themes` script clones this repo into a local
-`.theme-cache/default/` and bundles the file contents into
+`.theme-cache/temel/` and bundles the file contents into
 `starter-themes.data.ts`. New tenants get a per-site copy on signup;
 existing tenants see a "Tema güncellemesi mevcut" banner when this
 repo gets new commits.
