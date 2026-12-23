@@ -62,23 +62,30 @@
   "presets": [
     {
       "name": "Süreç — Yatay 3 adım",
-      "settings": {
-        "title": "Nasıl çalışıyoruz",
-        "layout": "horizontal",
-        "color_scheme": "scheme-1"
-      }
+      "settings": { "title": "Nasıl çalışıyoruz", "layout": "horizontal", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "process-step", "settings": { "title": "Tanışma", "description": "Müşteriniz size nasıl ulaşır, ne konuşursunuz?" } },
+        { "type": "process-step", "settings": { "title": "Çalışma", "description": "İşi nasıl yaptığınızı anlatın." } },
+        { "type": "process-step", "settings": { "title": "Teslim", "description": "Müşterinize ne, nasıl ulaşır?" } }
+      ]
     },
     {
       "name": "Süreç — Dikey liste",
-      "settings": {
-        "title": "Süreç adımları",
-        "layout": "vertical",
-        "color_scheme": "scheme-1"
-      }
+      "settings": { "title": "Süreç adımları", "layout": "vertical", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "process-step", "settings": { "title": "Tanışma", "description": "Müşteriniz size nasıl ulaşır, ne konuşursunuz?" } },
+        { "type": "process-step", "settings": { "title": "Çalışma", "description": "İşi nasıl yaptığınızı anlatın." } },
+        { "type": "process-step", "settings": { "title": "Teslim", "description": "Müşterinize ne, nasıl ulaşır?" } }
+      ]
     },
     {
       "name": "Süreç — Kart destesi",
-      "settings": { "title": "Nasıl çalışıyoruz", "layout": "stack", "color_scheme": "scheme-1" }
+      "settings": { "title": "Nasıl çalışıyoruz", "layout": "stack", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "process-step", "settings": { "title": "Tanışma", "description": "Müşteriniz size nasıl ulaşır, ne konuşursunuz?" } },
+        { "type": "process-step", "settings": { "title": "Çalışma", "description": "İşi nasıl yaptığınızı anlatın." } },
+        { "type": "process-step", "settings": { "title": "Teslim", "description": "Müşterinize ne, nasıl ulaşır?" } }
+      ]
     }
   ]
 }

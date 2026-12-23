@@ -83,6 +83,8 @@
 {%- endcapture -%}
 {%- capture items -%}
   {%- for item in paged -%}
+    {%- comment -%} "Diğer kayıtlar": açık olan kayıt kendi sayfasında listelenmez {%- endcomment -%}
+    {%- if layout == 'carousel' and entry.id and entry.id == item.id -%}{%- continue -%}{%- endif -%}
     {%- assign card_title = item.data[props.titleField] | default: item.title -%}
     {%- assign card_sub = item.data[props.subtitleField] | strip_html -%}
     {%- assign card_img = item.data[props.imageField] -%}

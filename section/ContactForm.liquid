@@ -59,14 +59,12 @@
   "presets": [
     {
       "name": "İletişim formu",
-      "settings": {
-        "heading": "Bize yazın",
-        "description": "En kısa sürede dönüş yaparız.",
-        "form_key": "contact",
-        "submit_label": "Gönder",
-        "alignment": "left",
-        "color_scheme": "scheme-1"
-      }
+      "settings": { "heading": "Bize yazın", "description": "En kısa sürede dönüş yaparız.", "form_key": "contact", "submit_label": "Gönder", "alignment": "left", "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "form-field", "settings": { "name": "name", "label": "Ad soyad", "type": "text", "required": true } },
+        { "type": "form-field", "settings": { "name": "email", "label": "E-posta", "type": "email", "required": true } },
+        { "type": "form-field", "settings": { "name": "message", "label": "Mesajınız", "type": "textarea", "required": true } }
+      ]
     }
   ]
 }
