@@ -69,7 +69,7 @@
         {%- if globals.phone and globals.phone != blank -%}<a href="tel:{{ globals.phone | remove: ' ' | escape }}">{{ globals.phone | escape }}</a>{%- endif -%}
         {%- if globals.email and globals.email != blank -%}<a href="mailto:{{ globals.email | escape }}">{{ globals.email | escape }}</a>{%- endif -%}
         {%- if globals.address and globals.address != blank -%}<span>{{ globals.address | escape | newline_to_br }}</span>{%- endif -%}
-        {%- unless has_contact -%}<span>Telefon ve adresinizi Ayarlar'dan ekleyin.</span>{%- endunless -%}
+        {%- unless has_contact -%}<span>Bilgilerinizi Ayarlar bölümünden ekleyin.</span>{%- endunless -%}
       </div>
     {%- endif -%}
 

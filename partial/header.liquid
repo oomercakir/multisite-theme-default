@@ -1,5 +1,5 @@
 {%- comment -%}
   Kayıtlı üstbilgi düzeni olmayan siteler (yeni açılanlar) bunu kullanır. Görünüm section/Header ile aynıdır.
 {%- endcomment -%}
-{%- render 'section/AnnouncementBar' -%}
-{%- render 'section/Header', contact_as_button: true -%}
+{%- render 'section/AnnouncementBar', globals: globals -%}
+{%- render 'section/Header', contact_as_button: true, nav: nav, site: site, globals: globals, settings: settings, navigations: navigations, locale: locale, locale_alternates: locale_alternates, page: page, path: path -%}

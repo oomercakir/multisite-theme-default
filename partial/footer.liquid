@@ -1,4 +1,4 @@
 {%- comment -%}
   Kayıtlı altbilgi düzeni olmayan siteler (yeni açılanlar) bunu kullanır. Görünüm section/Footer ile aynıdır.
 {%- endcomment -%}
-{%- render 'section/Footer' -%}
+{%- render 'section/Footer', nav: nav, footer_nav: footer_nav, site: site, globals: globals, settings: settings, navigations: navigations, path: path -%}
