@@ -257,7 +257,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero-slider { --swiper-theme-color: currentColor; --swiper-navigation-size: 28px; }
 
 /* Sahneli açılış: çizim ya da görsel büyür, ardından büyük söz gelir (hareket: asset/js/motion.js). */
-.scene { --scene-h: calc(100svh - var(--header-h)); padding: 0; background: color-mix(in oklab, var(--color-background) 86%, var(--c3)); }
+.scene { --scene-h: min(100svh - var(--header-h), 54rem); padding: 0; background: color-mix(in oklab, var(--color-background) 86%, var(--c3)); }
+/* Hareketli sahne kaydırırken ekranda sabit durur, o yüzden ekranı doldurur; hareketsizken üst sınırı vardır. */
+@media (prefers-reduced-motion: no-preference) { [data-motion="full"] .scene { --scene-h: calc(100svh - var(--header-h)); } }
 .scene--table { background: var(--color-background); }
 .scene h1 { font-size: calc(clamp(2.9rem, 6.2vw, 6.5rem) * var(--f-scale, 1)); line-height: .98; }
 .scene__inner { position: relative; overflow: clip; }
@@ -283,7 +285,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .is-live .scene--image .scene__shade { display: block; position: absolute; inset: 0; z-index: 1; background: rgb(0 0 0 / .72); opacity: 0; }
 .is-live .tile__cover { display: block; }
 @media (max-width: 56.25rem) {
-  .scene { --scene-h: auto; }
+  .scene, [data-motion] .scene { --scene-h: auto; }
   .scene__inner { display: flex; flex-direction: column; }
   .scene__intro { min-height: 0; padding-top: 2.75rem; }
   .scene__intro > div { width: 100%; }
